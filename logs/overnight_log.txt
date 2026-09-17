@@ -1,0 +1,169 @@
+val: 8055 transitions (309 patients)
+Training shared behavior density model...
+  final loss=-0.0249, log_std=[-0.9746406  -0.99762404 -0.9987499 ]
+Coverage of real val actions (first transition per patient): mean=-1.6614 std=21.7519
+
+
+=== tau=0.7 beta=3.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5804  real_return=0.5791  corr=0.337  coverage=0.1385
+
+=== tau=0.7 beta=3.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5414  real_return=0.5744  corr=0.322  coverage=0.1489
+
+=== tau=0.7 beta=3.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5766  real_return=0.5950  corr=0.358  coverage=0.1523
+
+=== tau=0.7 beta=3.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5818  real_return=0.5855  corr=0.351  coverage=0.1346
+
+=== tau=0.7 beta=3.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6158  real_return=0.6267  corr=0.343  coverage=0.1342
+
+=== tau=0.7 beta=3.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6038  real_return=0.6077  corr=0.299  coverage=0.1662
+
+=== tau=0.7 beta=5.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5750  real_return=0.5791  corr=0.338  coverage=0.1430
+
+=== tau=0.7 beta=5.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5842  real_return=0.5744  corr=0.359  coverage=0.1238
+
+=== tau=0.7 beta=5.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5882  real_return=0.5950  corr=0.342  coverage=0.1290
+
+=== tau=0.7 beta=5.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5772  real_return=0.5855  corr=0.310  coverage=0.1498
+
+=== tau=0.7 beta=5.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6803  real_return=0.6267  corr=0.347  coverage=0.1319
+
+=== tau=0.7 beta=5.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6174  real_return=0.6077  corr=0.305  coverage=0.1465
+
+=== tau=0.7 beta=10.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5729  real_return=0.5791  corr=0.292  coverage=0.1472
+
+=== tau=0.7 beta=10.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5654  real_return=0.5744  corr=0.310  coverage=0.1417
+
+=== tau=0.7 beta=10.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5889  real_return=0.5950  corr=0.324  coverage=0.1318
+
+=== tau=0.7 beta=10.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6063  real_return=0.5855  corr=0.340  coverage=0.1379
+
+=== tau=0.7 beta=10.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6511  real_return=0.6267  corr=0.346  coverage=0.1300
+
+=== tau=0.7 beta=10.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6134  real_return=0.6077  corr=0.317  coverage=0.1578
+
+=== tau=0.8 beta=3.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5924  real_return=0.5791  corr=0.358  coverage=0.1503
+
+=== tau=0.8 beta=3.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5572  real_return=0.5744  corr=0.342  coverage=0.1306
+
+=== tau=0.8 beta=3.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5870  real_return=0.5950  corr=0.337  coverage=0.1575
+
+=== tau=0.8 beta=3.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5702  real_return=0.5855  corr=0.294  coverage=0.1577
+
+=== tau=0.8 beta=3.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6378  real_return=0.6267  corr=0.351  coverage=0.1563
+
+=== tau=0.8 beta=3.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5840  real_return=0.6077  corr=0.325  coverage=0.1703
+
+=== tau=0.8 beta=5.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5690  real_return=0.5791  corr=0.338  coverage=0.1303
+
+=== tau=0.8 beta=5.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5468  real_return=0.5744  corr=0.335  coverage=0.1471
+
+=== tau=0.8 beta=5.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5433  real_return=0.5950  corr=0.302  coverage=0.1445
+
+=== tau=0.8 beta=5.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5819  real_return=0.5855  corr=0.308  coverage=0.1430
+
+=== tau=0.8 beta=5.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6417  real_return=0.6267  corr=0.320  coverage=0.1255
+
+=== tau=0.8 beta=5.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6055  real_return=0.6077  corr=0.278  coverage=0.1652
+
+=== tau=0.8 beta=10.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5690  real_return=0.5791  corr=0.333  coverage=0.1114
+
+=== tau=0.8 beta=10.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5443  real_return=0.5744  corr=0.350  coverage=0.1611
+
+=== tau=0.8 beta=10.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.6130  real_return=0.5950  corr=0.352  coverage=0.1366
+
+=== tau=0.8 beta=10.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5793  real_return=0.5855  corr=0.318  coverage=0.1452
+
+=== tau=0.8 beta=10.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6601  real_return=0.6267  corr=0.336  coverage=0.1338
+
+=== tau=0.8 beta=10.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6018  real_return=0.6077  corr=0.341  coverage=0.1566
+
+=== tau=0.9 beta=3.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5690  real_return=0.5791  corr=0.364  coverage=0.1512
+
+=== tau=0.9 beta=3.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5430  real_return=0.5744  corr=0.329  coverage=0.1448
+
+=== tau=0.9 beta=3.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5714  real_return=0.5950  corr=0.319  coverage=0.1494
+
+=== tau=0.9 beta=3.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5528  real_return=0.5855  corr=0.315  coverage=0.1573
+
+=== tau=0.9 beta=3.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6173  real_return=0.6267  corr=0.329  coverage=0.1722
+
+=== tau=0.9 beta=3.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6024  real_return=0.6077  corr=0.348  coverage=0.1649
+
+=== tau=0.9 beta=5.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5739  real_return=0.5791  corr=0.325  coverage=0.1524
+
+=== tau=0.9 beta=5.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5405  real_return=0.5744  corr=0.339  coverage=0.1667
+
+=== tau=0.9 beta=5.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.5932  real_return=0.5950  corr=0.342  coverage=0.1449
+
+=== tau=0.9 beta=5.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.5392  real_return=0.5855  corr=0.302  coverage=0.1427
+
+=== tau=0.9 beta=5.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6567  real_return=0.6267  corr=0.324  coverage=0.1473
+
+=== tau=0.9 beta=5.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6306  real_return=0.6077  corr=0.314  coverage=0.1678
+
+=== tau=0.9 beta=10.0 gamma_sofa=0.5 sofa_dim=total ===
+  fqe_v=0.5930  real_return=0.5791  corr=0.311  coverage=0.1621
+
+=== tau=0.9 beta=10.0 gamma_sofa=0.5 sofa_dim=cardiovascular ===
+  fqe_v=0.5693  real_return=0.5744  corr=0.337  coverage=0.1502
+
+=== tau=0.9 beta=10.0 gamma_sofa=1.0 sofa_dim=total ===
+  fqe_v=0.6004  real_return=0.5950  corr=0.360  coverage=0.1610
+
+=== tau=0.9 beta=10.0 gamma_sofa=1.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6152  real_return=0.5855  corr=0.326  coverage=0.1335
+
+=== tau=0.9 beta=10.0 gamma_sofa=2.0 sofa_dim=total ===
+  fqe_v=0.6441  real_return=0.6267  corr=0.347  coverage=0.1388
+
+=== tau=0.9 beta=10.0 gamma_sofa=2.0 sofa_dim=cardiovascular ===
+  fqe_v=0.6005  real_return=0.6077  corr=0.317  coverage=0.1455
+
+Done. Results: /home/bbe9928/thesis_work/hirid_jepa/results/iql_sweep_results.csv

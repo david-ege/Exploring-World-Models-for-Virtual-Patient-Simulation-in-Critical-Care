@@ -5,7 +5,7 @@ from data.constants import MEASUREMENT_IDX, TREATMENT_IDX, SOFA_MEAS_LOCAL, SOFA
 from config import CONTEXT_STEPS
 
 # Load scaling stats once at import time
-with open('/home/bbe9928/thesis_work/hirid_jepa/data/scaling_stats.json') as f:
+with open('/home/bbe9928/thesis_work/world_model/data/scaling_stats.json') as f:
     _stats = json.load(f)
 _mean = np.array(_stats['mean'])
 _std  = np.array(_stats['std'])
@@ -226,3 +226,532 @@ def compute_sofa(measurements, treatments, meas_mask, treat_mask,
     filled['n_components'] = sum(1 for v in scores.values() if v is not None)
     filled['n_imputed']    = sum(1 for v in scores.values() if v is None)
     return filled
+
+
+
+#Pre-Computing forward-filled sofa scores for smoother offline rl reward modeling
+def forward_fill_patient(col_data, col_mask, max_lookback=None):
+    """Vectorized forward-fill for one patient's stay (a contiguous slice), one raw column.
+    At each frame: the frame's own real value if present, else the most recent real value
+    found earlier IN THIS SLICE ONLY (never crosses into another patient's data, since the
+    caller always passes a single patient's [start:end) slice). NaN if no real value has
+    occurred yet, or if max_lookback frames have passed since the last one."""
+    n = len(col_mask)
+    idx = np.where(col_mask == 1, np.arange(n), -1)
+    np.maximum.accumulate(idx, out=idx)
+    frames_since = np.arange(n) - idx
+    filled = np.where(idx >= 0, col_data[np.clip(idx, 0, None)], np.nan)
+    if max_lookback is not None:
+        filled = np.where((idx >= 0) & (frames_since <= max_lookback), filled, np.nan)
+    return filled
+
+
+# Pre-computing forward-filled SOFA scores for smoother offline RL reward modeling
+#
+# Dataset sampling:
+#   1 frame = 5 minutes
+#
+# SOFA calculation window:
+#   3 hours = 36 frames
+#
+# Maximum forward-fill:
+#   e.g. 10 hours = 120 frames
+#
+# The process is:
+#
+#   raw observations
+#        ↓
+#   forward-fill each variable (max 10h)
+#        ↓
+#   rolling 3h min/max/mean
+#        ↓
+#   SOFA component scores
+#        ↓
+#   precomputed SOFA
+
+
+SOFA_WINDOW_FRAMES = 36  # 3 hours at 5-minute resolution
+
+
+def rolling_stat(arr, window, mode):
+    """NaN-aware trailing rolling statistic.
+
+    At timestep i, calculates the statistic over:
+
+        arr[i-window+1 : i+1]
+
+    NaNs are ignored.
+
+    Returns NaN if there is no valid value in the window.
+    """
+
+    arr = np.asarray(arr, dtype=np.float64)
+    n = len(arr)
+
+    result = np.full(n, np.nan, dtype=np.float64)
+
+    valid = ~np.isnan(arr)
+
+    if mode == 'mean':
+        # NaN-aware rolling mean using cumulative sums.
+        values = np.where(valid, arr, 0.0)
+
+        cumsum = np.concatenate([
+            np.array([0.0]),
+            np.cumsum(values)
+        ])
+
+        count = np.concatenate([
+            np.array([0], dtype=np.int64),
+            np.cumsum(valid.astype(np.int64))
+        ])
+
+        for i in range(n):
+            start = max(0, i - window + 1)
+
+            total = cumsum[i + 1] - cumsum[start]
+            n_valid = count[i + 1] - count[start]
+
+            if n_valid > 0:
+                result[i] = total / n_valid
+
+    elif mode in ('min', 'max'):
+        # Simple implementation first.
+        # If this becomes a performance bottleneck, this can be replaced
+        # with a deque-based rolling min/max implementation.
+
+        for i in range(n):
+            start = max(0, i - window + 1)
+            window_values = arr[start:i + 1]
+            window_values = window_values[~np.isnan(window_values)]
+
+            if len(window_values) == 0:
+                continue
+
+            if mode == 'min':
+                result[i] = np.min(window_values)
+            else:
+                result[i] = np.max(window_values)
+
+    else:
+        raise ValueError(f"Unknown rolling statistic: {mode}")
+
+    return result
+
+
+def compute_sofa_precomputed(
+    data,
+    mask,
+    windows,
+    max_lookback=120,
+    sofa_window_frames=SOFA_WINDOW_FRAMES
+):
+    """Precompute a temporally smoothed SOFA score for every frame.
+
+    The dataset is sampled every 5 minutes.
+
+    By default:
+        SOFA window  = 3 hours = 36 frames
+        max lookback = 10 hours = 120 frames
+
+    For every patient:
+
+        1. Forward-fill each SOFA input for up to max_lookback frames.
+        2. Calculate the same min/max/mean statistics as compute_sofa()
+           over the trailing sofa_window_frames.
+        3. Calculate the SOFA component scores.
+        4. Store the results aligned with the original data rows.
+
+    This intentionally differs from the original compute_sofa() in that
+    missing measurements can be represented by a recent previous
+    measurement. This is intended to make SOFA less sparse/noisy for
+    shorter RL context windows.
+
+    Parameters
+    ----------
+    data : np.ndarray
+        Scaled dataset.
+
+    mask : np.ndarray
+        Observation mask.
+
+    windows : iterable
+        Patient windows as (start, end, pid).
+
+    max_lookback : int
+        Maximum number of frames a real observation may be carried forward.
+
+        At 5-minute sampling:
+            120 frames = 10 hours
+
+    sofa_window_frames : int
+        SOFA aggregation window.
+
+        At 5-minute sampling:
+            36 frames = 3 hours
+
+    Returns
+    -------
+    dict
+        Precomputed SOFA component scores and total score.
+    """
+
+    n_rows = data.shape[0]
+
+    names = [
+        'respiratory',
+        'cardiovascular',
+        'coagulation',
+        'liver',
+        'renal',
+        'cns',
+    ]
+
+    # -1 means "this row was not processed".
+    #
+    # This is preferable to initializing with zero because zero is a valid
+    # SOFA score and could otherwise hide bugs in the patient windows.
+    out = {
+        c: np.full(n_rows, -1, dtype=np.int8)
+        for c in names
+    }
+
+    out['total'] = np.full(
+        n_rows,
+        -1,
+        dtype=np.int8
+    )
+
+    out['n_imputed'] = np.full(
+        n_rows,
+        -1,
+        dtype=np.int8
+    )
+
+    for start, end, pid in windows:
+
+        start = int(start)
+        end = int(end)
+
+        # --------------------------------------------------------------
+        # Forward-filled input variables
+        # --------------------------------------------------------------
+
+        def ff(global_dict, name):
+            """Get a forward-filled, unscaled SOFA input."""
+
+            gi = global_dict[name]
+
+            filled = forward_fill_patient(
+                data[start:end, gi],
+                mask[start:end, gi],
+                max_lookback=max_lookback
+            )
+
+            return unscale(gi, filled)
+
+        pao2 = ff(
+            SOFA_MEAS_GLOBAL,
+            'PaO2'
+        )
+
+        map_val = ff(
+            SOFA_MEAS_GLOBAL,
+            'MAP'
+        )
+
+        plts = ff(
+            SOFA_MEAS_GLOBAL,
+            'platelets'
+        )
+
+        bili = ff(
+            SOFA_MEAS_GLOBAL,
+            'bilirubin'
+        )
+
+        creat = ff(
+            SOFA_MEAS_GLOBAL,
+            'creatinine'
+        )
+
+        fio2 = ff(
+            SOFA_TREAT_GLOBAL,
+            'FiO2'
+        )
+
+        norepi = ff(
+            SOFA_TREAT_GLOBAL,
+            'norepinephrine'
+        )
+
+        epi = ff(
+            SOFA_TREAT_GLOBAL,
+            'epinephrine'
+        )
+
+        dobu = ff(
+            SOFA_TREAT_GLOBAL,
+            'dobutamine'
+        )
+
+        urine = ff(
+            SOFA_MEAS_GLOBAL,
+            'OUTurine_h'
+        )
+
+        gcs_e = ff(
+            SOFA_MEAS_GLOBAL,
+            'GCS_E'
+        )
+
+        gcs_v = ff(
+            SOFA_MEAS_GLOBAL,
+            'GCS_V'
+        )
+
+        gcs_m = ff(
+            SOFA_MEAS_GLOBAL,
+            'GCS_M'
+        )
+
+        # --------------------------------------------------------------
+        # Rolling 3-hour statistics
+        #
+        # These reproduce the aggregation choices in compute_sofa():
+        #
+        # PaO2       -> min
+        # MAP        -> min
+        # platelets  -> min
+        # bilirubin  -> max
+        # creatinine -> max
+        # FiO2       -> mean
+        # pressors   -> max
+        # urine      -> mean
+        # GCS parts  -> min
+        # --------------------------------------------------------------
+
+        pao2_roll = rolling_stat(
+            pao2,
+            sofa_window_frames,
+            'min'
+        )
+
+        map_roll = rolling_stat(
+            map_val,
+            sofa_window_frames,
+            'min'
+        )
+
+        plts_roll = rolling_stat(
+            plts,
+            sofa_window_frames,
+            'min'
+        )
+
+        bili_roll = rolling_stat(
+            bili,
+            sofa_window_frames,
+            'max'
+        )
+
+        creat_roll = rolling_stat(
+            creat,
+            sofa_window_frames,
+            'max'
+        )
+
+        fio2_roll = rolling_stat(
+            fio2,
+            sofa_window_frames,
+            'mean'
+        )
+
+        norepi_roll = rolling_stat(
+            norepi,
+            sofa_window_frames,
+            'max'
+        )
+
+        epi_roll = rolling_stat(
+            epi,
+            sofa_window_frames,
+            'max'
+        )
+
+        dobu_roll = rolling_stat(
+            dobu,
+            sofa_window_frames,
+            'max'
+        )
+
+        urine_roll = rolling_stat(
+            urine,
+            sofa_window_frames,
+            'mean'
+        )
+
+        gcs_e_roll = rolling_stat(
+            gcs_e,
+            sofa_window_frames,
+            'min'
+        )
+
+        gcs_v_roll = rolling_stat(
+            gcs_v,
+            sofa_window_frames,
+            'min'
+        )
+
+        gcs_m_roll = rolling_stat(
+            gcs_m,
+            sofa_window_frames,
+            'min'
+        )
+
+        # --------------------------------------------------------------
+        # Calculate SOFA at every timestep
+        # --------------------------------------------------------------
+
+        n = end - start
+
+        for i in range(n):
+
+            def value(arr):
+                """Convert NaN back to None, matching compute_sofa()."""
+                x = arr[i]
+
+                if np.isnan(x):
+                    return None
+
+                return x
+
+            # Unit conversions
+            fio2_i = rescale_percent(
+                value(fio2_roll)
+            )
+
+            bili_i = rescale_bilirubin(
+                value(bili_roll)
+            )
+
+            creat_i = rescale_creatinine(
+                value(creat_roll)
+            )
+
+            # Urine output:
+            # same extrapolation used by compute_sofa()
+            out_i = value(urine_roll)
+
+            if out_i is not None:
+                out_i = min(out_i, 400.0) * 24.0
+
+            # GCS:
+            # each component is independently minimum'd,
+            # then available components are summed.
+            gcs_parts = [
+                value(gcs_e_roll),
+                value(gcs_v_roll),
+                value(gcs_m_roll),
+            ]
+
+            gcs_i = (
+                sum(
+                    x for x in gcs_parts
+                    if x is not None
+                )
+                if any(
+                    x is not None
+                    for x in gcs_parts
+                )
+                else None
+            )
+
+            # ----------------------------------------------------------
+            # SOFA component scores
+            # ----------------------------------------------------------
+
+            scores = {
+                'respiratory': respiratory(
+                    value(pao2_roll),
+                    fio2_i
+                ),
+
+                'cardiovascular': cardiovascular(
+                    value(map_roll),
+                    value(dobu_roll),
+                    value(epi_roll),
+                    value(norepi_roll)
+                ),
+
+                'coagulation': coagulation(
+                    value(plts_roll)
+                ),
+
+                'liver': liver(
+                    bili_i
+                ),
+
+                'renal': max(
+                    (
+                        score
+                        for score in [
+                            renal_creatinine(creat_i),
+                            renal_urine_output(out_i)
+                        ]
+                        if score is not None
+                    ),
+                    default=None
+                ),
+
+                'cns': cns(
+                    gcs_i
+                ),
+            }
+
+            row = start + i
+
+            # ----------------------------------------------------------
+            # Store scores
+            #
+            # Same convention as compute_sofa():
+            # missing component -> 0 in the score,
+            # but n_imputed records that it was missing.
+            # ----------------------------------------------------------
+
+            for component, score in scores.items():
+
+                out[component][row] = (
+                    score
+                    if score is not None
+                    else 0
+                )
+
+            out['total'][row] = sum(
+                out[component][row]
+                for component in names
+            )
+
+            out['n_imputed'][row] = sum(
+                score is None
+                for score in scores.values()
+            )
+
+    # --------------------------------------------------------------
+    # Verify that every requested patient window was processed.
+    # --------------------------------------------------------------
+
+    for start, end, pid in windows:
+
+        start = int(start)
+        end = int(end)
+
+        if np.any(
+            out['total'][start:end] < 0
+        ):
+            raise RuntimeError(
+                f"SOFA precomputation left unprocessed rows "
+                f"for patient {pid}: [{start}, {end})"
+            )
+
+    return out

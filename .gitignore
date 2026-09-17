@@ -5,6 +5,11 @@ data/*.parquet
 checkpoints/
 grid_results_*.txt
 
+*.pt
+*.pth
+*.ckpt
+*.joblib
+
 # Python
 __pycache__/
 *.py[cod]
@@ -18,4 +23,3 @@ __pycache__/
 # Environment
 .env
 *.log
-EOF

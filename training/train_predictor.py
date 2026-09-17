@@ -1,6 +1,6 @@
 # train.py
 import sys
-sys.path.append('/home/bbe9928/thesis_work/hirid_jepa')
+sys.path.append('/home/bbe9928/world_model/hirid_jepa')
 
 import os
 import argparse
@@ -103,6 +103,7 @@ def train(override_cfg={}):
         n_treatments=n_treatments,
         use_context_mask=config.PRED_USE_CONTEXT_MASK,
         use_treatment_mask=config.PRED_USE_TREATMENT_MASK,
+        use_future_treatment_mask=config.PRED_USE_FUTURE_TREATMENT_MASK,
         use_delta_t=config.PRED_USE_DELTA_T,
         use_pat_summary=config.PRED_USE_PAT_SUMMARY
     ).to(device)
@@ -165,7 +166,7 @@ def train(override_cfg={}):
                             future_datetime=prev_future_datetime,
                             context_mask=batch['prev_context_mask'][idx].to(device) if config.PRED_USE_CONTEXT_MASK else None,
                             treatment_mask=batch['prev_treatment_mask'][idx].to(device) if config.PRED_USE_TREATMENT_MASK else None,
-                            future_treatment_mask= prev_future_treatments_mask if config.PRED_USE_FUTURE_TREATMENT_MASK else None,
+                            future_treatments_mask= prev_future_treatments_mask if config.PRED_USE_FUTURE_TREATMENT_MASK else None,
                             pat_summary = batch['prev_summary'][idx].to(device) if config.PRED_USE_PAT_SUMMARY else None,
                             delta_t=None,
                         )

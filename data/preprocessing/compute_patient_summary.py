@@ -1,6 +1,6 @@
 # data/compute_patient_summary.py — corrected accumulation precision
 import sys
-sys.path.append('/home/bbe9928/thesis_work/hirid_jepa')
+sys.path.append('/home/bbe9928/thesis_work/world_model')
 
 import h5py, hdf5plugin
 import numpy as np

@@ -1,6 +1,6 @@
 # world_model_mortality.py
 import sys
-sys.path.append('/home/bbe9928/thesis_work/hirid_jepa')
+sys.path.append('/home/bbe9928/thesis_work/world_model')
 
 import torch
 import numpy as np
@@ -19,7 +19,7 @@ from data.constants import MEASUREMENT_IDX, TREATMENT_IDX, DEMOGRAPHIC_IDX, DATE
 from data import mortality_dataset
 from models.gru_predictor import GRUPredictor
 
-with open('/home/bbe9928/thesis_work/hirid_jepa/data/mortality_labels.json') as f:
+with open('/home/bbe9928/thesis_work/world_model/data/mortality_labels.json') as f:
     mortality_labels = json.load(f)
 
 

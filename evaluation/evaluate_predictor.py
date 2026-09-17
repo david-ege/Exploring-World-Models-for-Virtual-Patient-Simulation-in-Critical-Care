@@ -1,6 +1,6 @@
 # evaluate.py
 import sys
-sys.path.append('/home/bbe9928/thesis_work/hirid_jepa')
+sys.path.append('/home/bbe9928/thesis_work/world_model')
 
 import os
 import glob

@@ -1,0 +1,20 @@
+Loaded 3 ensembles: ['best_improvement', 'tchebycheff', 'low_gamma_sofa']
+
+Evaluated 355 patients across 3 ensembles
+
+=== best_improvement ===
+  ensemble (best-of-3): improvement=+0.0000, 230/355 improved
+  single (seed 0):      improvement=-0.0001, 223/355 improved
+  mean candidate spread: 0.0005
+
+=== tchebycheff ===
+  ensemble (best-of-3): improvement=-0.0000, 218/355 improved
+  single (seed 0):      improvement=-0.0001, 209/355 improved
+  mean candidate spread: 0.0004
+
+=== low_gamma_sofa ===
+  ensemble (best-of-3): improvement=+0.0000, 226/355 improved
+  single (seed 0):      improvement=-0.0001, 206/355 improved
+  mean candidate spread: 0.0004
+
+Saved: /home/bbe9928/thesis_work/hirid_jepa/results/world_model_rollout_eval_3ensembles.csv

@@ -1,0 +1,115 @@
+val: 24468 transitions (309 patients)
+Training shared behavior density model...
+  final loss=0.0850, mean max-component-weight=0.9841
+Coverage of real val actions (first transition per patient): mean=-0.4184 std=1.5697
+
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=10.0 gamma_sofa=4.0 ===
+  fqe_v=0.2843  real_return=0.1894  corr=0.223
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=10.0 gamma_sofa=4.0 ===
+  fqe_v=0.3302  real_return=0.1894  corr=0.241
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=10.0 gamma_sofa=8.0 ===
+  fqe_v=0.2926  real_return=-0.0208  corr=0.148
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=10.0 gamma_sofa=8.0 ===
+  fqe_v=0.2575  real_return=-0.0208  corr=0.169
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=10.0 gamma_sofa=12.0 ===
+  fqe_v=0.4365  real_return=-0.2311  corr=0.099
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=10.0 gamma_sofa=12.0 ===
+  fqe_v=0.6320  real_return=-0.2311  corr=0.126
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=15.0 gamma_sofa=4.0 ===
+  fqe_v=0.3323  real_return=0.1894  corr=0.217
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=15.0 gamma_sofa=4.0 ===
+  fqe_v=0.3909  real_return=0.1894  corr=0.244
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=15.0 gamma_sofa=8.0 ===
+  fqe_v=0.3639  real_return=-0.0208  corr=0.130
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=15.0 gamma_sofa=8.0 ===
+  fqe_v=0.5531  real_return=-0.0208  corr=0.145
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=15.0 gamma_sofa=12.0 ===
+  fqe_v=1.2159  real_return=-0.2311  corr=0.058
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=15.0 gamma_sofa=12.0 ===
+  fqe_v=2.0366  real_return=-0.2311  corr=0.014
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=20.0 gamma_sofa=4.0 ===
+  fqe_v=0.3848  real_return=0.1894  corr=0.210
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=20.0 gamma_sofa=4.0 ===
+  fqe_v=0.3690  real_return=0.1894  corr=0.252
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=20.0 gamma_sofa=8.0 ===
+  fqe_v=0.5294  real_return=-0.0208  corr=0.103
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=20.0 gamma_sofa=8.0 ===
+  fqe_v=0.7248  real_return=-0.0208  corr=0.127
+
+=== sofa_source=precomp fqe_steps=15000 tau=0.8 beta=20.0 gamma_sofa=12.0 ===
+  fqe_v=2.4034  real_return=-0.2311  corr=0.015
+
+=== sofa_source=precomp fqe_steps=45000 tau=0.8 beta=20.0 gamma_sofa=12.0 ===
+  fqe_v=1.6309  real_return=-0.2311  corr=0.028
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=10.0 gamma_sofa=4.0 ===
+  fqe_v=0.4067  real_return=0.5041  corr=0.431
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=10.0 gamma_sofa=4.0 ===
+  fqe_v=0.5230  real_return=0.5041  corr=0.442
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=10.0 gamma_sofa=8.0 ===
+  fqe_v=0.4690  real_return=0.6086  corr=0.603
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=10.0 gamma_sofa=8.0 ===
+  fqe_v=0.5826  real_return=0.6086  corr=0.611
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=10.0 gamma_sofa=12.0 ===
+  fqe_v=0.4687  real_return=0.7131  corr=0.677
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=10.0 gamma_sofa=12.0 ===
+  fqe_v=0.5791  real_return=0.7131  corr=0.679
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=15.0 gamma_sofa=4.0 ===
+  fqe_v=0.3753  real_return=0.5041  corr=0.432
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=15.0 gamma_sofa=4.0 ===
+  fqe_v=0.4911  real_return=0.5041  corr=0.441
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=15.0 gamma_sofa=8.0 ===
+  fqe_v=0.5032  real_return=0.6086  corr=0.599
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=15.0 gamma_sofa=8.0 ===
+  fqe_v=0.6371  real_return=0.6086  corr=0.610
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=15.0 gamma_sofa=12.0 ===
+  fqe_v=0.5726  real_return=0.7131  corr=0.674
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=15.0 gamma_sofa=12.0 ===
+  fqe_v=0.6434  real_return=0.7131  corr=0.679
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=20.0 gamma_sofa=4.0 ===
+  fqe_v=0.4254  real_return=0.5041  corr=0.430
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=20.0 gamma_sofa=4.0 ===
+  fqe_v=0.4925  real_return=0.5041  corr=0.448
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=20.0 gamma_sofa=8.0 ===
+  fqe_v=0.5525  real_return=0.6086  corr=0.599
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=20.0 gamma_sofa=8.0 ===
+  fqe_v=0.5970  real_return=0.6086  corr=0.610
+
+=== sofa_source=windowed fqe_steps=15000 tau=0.8 beta=20.0 gamma_sofa=12.0 ===
+  fqe_v=0.5345  real_return=0.7131  corr=0.671
+
+=== sofa_source=windowed fqe_steps=45000 tau=0.8 beta=20.0 gamma_sofa=12.0 ===
+  fqe_v=0.7296  real_return=0.7131  corr=0.683
+
+Done. Results: /home/bbe9928/thesis_work/hirid_jepa/results/iql_sweep_results_sweep6_sofa_source_fqe_steps_1h.csv

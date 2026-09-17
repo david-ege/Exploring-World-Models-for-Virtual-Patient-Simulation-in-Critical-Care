@@ -1,0 +1,88 @@
+val: 8055 transitions (309 patients)
+Training shared behavior density model...
+  final loss=0.4101, log_std=[-0.91989404 -0.91988254 -0.90260136]
+Coverage of real val actions (first transition per patient): mean=-2.0623 std=19.9247
+
+
+=== tau=0.8 beta=10.0 gamma_sofa=4.0 sofa_dim=total seed=0 ===
+  fqe_v=0.8061  real_return=0.6903  corr=0.377  coverage=-0.2742
+
+=== tau=0.8 beta=10.0 gamma_sofa=4.0 sofa_dim=total seed=1 ===
+  fqe_v=0.8564  real_return=0.6903  corr=0.348  coverage=-0.2972
+
+=== tau=0.8 beta=10.0 gamma_sofa=4.0 sofa_dim=total seed=2 ===
+  fqe_v=0.8095  real_return=0.6903  corr=0.358  coverage=-0.3173
+
+=== tau=0.8 beta=10.0 gamma_sofa=8.0 sofa_dim=total seed=0 ===
+  fqe_v=1.1508  real_return=0.8173  corr=0.402  coverage=-0.3724
+
+=== tau=0.8 beta=10.0 gamma_sofa=8.0 sofa_dim=total seed=1 ===
+  fqe_v=1.1632  real_return=0.8173  corr=0.383  coverage=-0.3521
+
+=== tau=0.8 beta=10.0 gamma_sofa=8.0 sofa_dim=total seed=2 ===
+  fqe_v=1.1335  real_return=0.8173  corr=0.405  coverage=-0.3836
+
+=== tau=0.8 beta=10.0 gamma_sofa=12.0 sofa_dim=total seed=0 ===
+  fqe_v=1.4751  real_return=0.9443  corr=0.422  coverage=-0.3065
+
+=== tau=0.8 beta=10.0 gamma_sofa=12.0 sofa_dim=total seed=1 ===
+  fqe_v=1.5270  real_return=0.9443  corr=0.404  coverage=-0.3889
+
+=== tau=0.8 beta=10.0 gamma_sofa=12.0 sofa_dim=total seed=2 ===
+  fqe_v=1.4267  real_return=0.9443  corr=0.417  coverage=-0.3778
+
+=== tau=0.8 beta=15.0 gamma_sofa=4.0 sofa_dim=total seed=0 ===
+  fqe_v=0.8164  real_return=0.6903  corr=0.375  coverage=-0.3631
+
+=== tau=0.8 beta=15.0 gamma_sofa=4.0 sofa_dim=total seed=1 ===
+  fqe_v=0.8791  real_return=0.6903  corr=0.366  coverage=-0.3604
+
+=== tau=0.8 beta=15.0 gamma_sofa=4.0 sofa_dim=total seed=2 ===
+  fqe_v=0.8484  real_return=0.6903  corr=0.368  coverage=-0.3073
+
+=== tau=0.8 beta=15.0 gamma_sofa=8.0 sofa_dim=total seed=0 ===
+  fqe_v=1.1286  real_return=0.8173  corr=0.401  coverage=-0.3407
+
+=== tau=0.8 beta=15.0 gamma_sofa=8.0 sofa_dim=total seed=1 ===
+  fqe_v=1.2096  real_return=0.8173  corr=0.407  coverage=-0.3318
+
+=== tau=0.8 beta=15.0 gamma_sofa=8.0 sofa_dim=total seed=2 ===
+  fqe_v=1.1498  real_return=0.8173  corr=0.411  coverage=-0.3349
+
+=== tau=0.8 beta=15.0 gamma_sofa=12.0 sofa_dim=total seed=0 ===
+  fqe_v=1.4878  real_return=0.9443  corr=0.413  coverage=-0.3114
+
+=== tau=0.8 beta=15.0 gamma_sofa=12.0 sofa_dim=total seed=1 ===
+  fqe_v=1.5313  real_return=0.9443  corr=0.404  coverage=-0.3211
+
+=== tau=0.8 beta=15.0 gamma_sofa=12.0 sofa_dim=total seed=2 ===
+  fqe_v=1.4467  real_return=0.9443  corr=0.410  coverage=-0.3216
+
+=== tau=0.8 beta=20.0 gamma_sofa=4.0 sofa_dim=total seed=0 ===
+  fqe_v=0.8369  real_return=0.6903  corr=0.361  coverage=-0.3254
+
+=== tau=0.8 beta=20.0 gamma_sofa=4.0 sofa_dim=total seed=1 ===
+  fqe_v=0.9025  real_return=0.6903  corr=0.368  coverage=-0.3293
+
+=== tau=0.8 beta=20.0 gamma_sofa=4.0 sofa_dim=total seed=2 ===
+  fqe_v=0.8547  real_return=0.6903  corr=0.373  coverage=-0.3296
+
+=== tau=0.8 beta=20.0 gamma_sofa=8.0 sofa_dim=total seed=0 ===
+  fqe_v=1.1494  real_return=0.8173  corr=0.396  coverage=-0.3273
+
+=== tau=0.8 beta=20.0 gamma_sofa=8.0 sofa_dim=total seed=1 ===
+  fqe_v=1.2149  real_return=0.8173  corr=0.411  coverage=-0.3396
+
+=== tau=0.8 beta=20.0 gamma_sofa=8.0 sofa_dim=total seed=2 ===
+  fqe_v=1.1320  real_return=0.8173  corr=0.409  coverage=-0.3090
+
+=== tau=0.8 beta=20.0 gamma_sofa=12.0 sofa_dim=total seed=0 ===
+  fqe_v=1.4469  real_return=0.9443  corr=0.415  coverage=-0.2821
+
+=== tau=0.8 beta=20.0 gamma_sofa=12.0 sofa_dim=total seed=1 ===
+  fqe_v=1.5065  real_return=0.9443  corr=0.412  coverage=-0.3002
+
+=== tau=0.8 beta=20.0 gamma_sofa=12.0 sofa_dim=total seed=2 ===
+  fqe_v=1.4312  real_return=0.9443  corr=0.413  coverage=-0.3184
+
+Done. Results: /home/bbe9928/thesis_work/hirid_jepa/results/iql_sweep_results_sweep3_zeroinflated_actor.csv

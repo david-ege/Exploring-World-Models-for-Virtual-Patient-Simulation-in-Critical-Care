@@ -1,0 +1,715 @@
+{
+  "checkpoint": "/home/bbe9928/thesis_work/hirid_jepa/checkpoints/gru_ctx72_tgt36_h256_l2_21_08_18-04.pt",
+  "timestamp": "22_08_2026_09-50",
+  "config": {
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "target_steps": 36,
+    "context_steps": 72,
+    "n_measurements": 102,
+    "n_treatments": 94,
+    "measurement_subset": null,
+    "treatment_subset": null,
+    "weight_decay": 0.0001,
+    "uses_context_mask": true,
+    "uses_treatment_mask": true,
+    "uses_future_treatment_mask": true,
+    "uses_delta_t": false,
+    "data_set": "/home/bbe9928/thesis_work/hirid_jepa/data/Cardiovascular_common_subset.h5",
+    "scheduled_sampling_k": 15,
+    "scheduled_sampling_min_real": 0.5,
+    "uses_pat_summary": false
+  },
+  "summary": {
+    "n_variables_evaluated": 85,
+    "n_beating_persistence": 62,
+    "overall_model_mae": 0.5502815702382255,
+    "overall_persistence_mae": 0.6126250135547975,
+    "mean_improvement": 7.184421634969263,
+    "model_auroc": null,
+    "persistence_auroc": null
+  },
+  "per_variable": [
+    {
+      "name": "Rhythmus",
+      "model_mae": 0.2602408230304718,
+      "persistence_mae": 0.9424275755882263,
+      "improvement_pct": 72.38611965826236,
+      "n_observations": 542114,
+      "beats_persistence": true
+    },
+    {
+      "name": "GCS Antwort",
+      "model_mae": 0.453343003988266,
+      "persistence_mae": 0.9099076390266418,
+      "improvement_pct": 50.17703066288992,
+      "n_observations": 257608,
+      "beats_persistence": true
+    },
+    {
+      "name": "GCS Motorik",
+      "model_mae": 0.44027718901634216,
+      "persistence_mae": 0.8717630505561829,
+      "improvement_pct": 49.495773107675724,
+      "n_observations": 255906,
+      "beats_persistence": true
+    },
+    {
+      "name": "GCS Augen\ufffdffnen",
+      "model_mae": 0.5652497410774231,
+      "persistence_mae": 0.8965137004852295,
+      "improvement_pct": 36.950239491991354,
+      "n_observations": 257501,
+      "beats_persistence": true
+    },
+    {
+      "name": "a-BE",
+      "model_mae": 0.46844542026519775,
+      "persistence_mae": 0.7072175145149231,
+      "improvement_pct": 33.76218622265002,
+      "n_observations": 131990,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_HCO3-",
+      "model_mae": 0.4844178557395935,
+      "persistence_mae": 0.7182069420814514,
+      "improvement_pct": 32.55177200937498,
+      "n_observations": 132178,
+      "beats_persistence": true
+    },
+    {
+      "name": "urinary Na+",
+      "model_mae": 0.6000149846076965,
+      "persistence_mae": 0.8421899676322937,
+      "improvement_pct": 28.755386828632055,
+      "n_observations": 1280,
+      "beats_persistence": true
+    },
+    {
+      "name": "RASS",
+      "model_mae": 0.632957935333252,
+      "persistence_mae": 0.8873894214630127,
+      "improvement_pct": 28.671908857138174,
+      "n_observations": 809421,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_PO2",
+      "model_mae": 0.4203238785266876,
+      "persistence_mae": 0.5602811574935913,
+      "improvement_pct": 24.979829697111413,
+      "n_observations": 126915,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_Lac",
+      "model_mae": 0.43695247173309326,
+      "persistence_mae": 0.5743902325630188,
+      "improvement_pct": 23.927593652952073,
+      "n_observations": 131020,
+      "beats_persistence": true
+    },
+    {
+      "name": "NIBPs",
+      "model_mae": 0.5113078355789185,
+      "persistence_mae": 0.6682113409042358,
+      "improvement_pct": 23.48111977761298,
+      "n_observations": 85582,
+      "beats_persistence": true
+    },
+    {
+      "name": "Na+",
+      "model_mae": 0.5338333249092102,
+      "persistence_mae": 0.6953319907188416,
+      "improvement_pct": 23.226123343278417,
+      "n_observations": 137857,
+      "beats_persistence": true
+    },
+    {
+      "name": "Cl-",
+      "model_mae": 0.5496575236320496,
+      "persistence_mae": 0.7012129426002502,
+      "improvement_pct": 21.61332310926838,
+      "n_observations": 130175,
+      "beats_persistence": true
+    },
+    {
+      "name": "NIBPm",
+      "model_mae": 0.5169041752815247,
+      "persistence_mae": 0.6584279537200928,
+      "improvement_pct": 21.494193501196936,
+      "n_observations": 85939,
+      "beats_persistence": true
+    },
+    {
+      "name": "Ammoniak",
+      "model_mae": 0.3853287398815155,
+      "persistence_mae": 0.48966243863105774,
+      "improvement_pct": 21.307270176006654,
+      "n_observations": 2780,
+      "beats_persistence": true
+    },
+    {
+      "name": "AWPmean",
+      "model_mae": 0.23575086891651154,
+      "persistence_mae": 0.2989081144332886,
+      "improvement_pct": 21.12931782950065,
+      "n_observations": 6389846,
+      "beats_persistence": true
+    },
+    {
+      "name": "packed red blood cells",
+      "model_mae": 0.21396763622760773,
+      "persistence_mae": 0.2680426239967346,
+      "improvement_pct": 20.17402566906137,
+      "n_observations": 21076,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_pH",
+      "model_mae": 0.578450620174408,
+      "persistence_mae": 0.7168398499488831,
+      "improvement_pct": 19.30545989935457,
+      "n_observations": 127907,
+      "beats_persistence": true
+    },
+    {
+      "name": "PCWP",
+      "model_mae": 0.743635356426239,
+      "persistence_mae": 0.9162023067474365,
+      "improvement_pct": 18.835026833082168,
+      "n_observations": 54941,
+      "beats_persistence": true
+    },
+    {
+      "name": "RR",
+      "model_mae": 0.43777769804000854,
+      "persistence_mae": 0.5327482223510742,
+      "improvement_pct": 17.82653049351356,
+      "n_observations": 7337786,
+      "beats_persistence": true
+    },
+    {
+      "name": "bilirubine, total",
+      "model_mae": 0.3317667245864868,
+      "persistence_mae": 0.40286678075790405,
+      "improvement_pct": 17.648527892435883,
+      "n_observations": 19596,
+      "beats_persistence": true
+    },
+    {
+      "name": "Zentral ven\u00f6se s\u00e4ttigung",
+      "model_mae": 0.6503381133079529,
+      "persistence_mae": 0.7821012139320374,
+      "improvement_pct": 16.847320816910837,
+      "n_observations": 35673,
+      "beats_persistence": true
+    },
+    {
+      "name": "ABPm",
+      "model_mae": 0.38059496879577637,
+      "persistence_mae": 0.45697149634361267,
+      "improvement_pct": 16.713630534716362,
+      "n_observations": 10763612,
+      "beats_persistence": true
+    },
+    {
+      "name": "ABPd",
+      "model_mae": 0.3727402687072754,
+      "persistence_mae": 0.4465002715587616,
+      "improvement_pct": 16.51958745601323,
+      "n_observations": 10762005,
+      "beats_persistence": true
+    },
+    {
+      "name": "Hb",
+      "model_mae": 0.6377303004264832,
+      "persistence_mae": 0.762702226638794,
+      "improvement_pct": 16.385415152523986,
+      "n_observations": 50897,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_Hb",
+      "model_mae": 0.6402002573013306,
+      "persistence_mae": 0.7654650211334229,
+      "improvement_pct": 16.36453141210985,
+      "n_observations": 126209,
+      "beats_persistence": true
+    },
+    {
+      "name": "NIBPd",
+      "model_mae": 0.5553088188171387,
+      "persistence_mae": 0.6622971296310425,
+      "improvement_pct": 16.154125697857946,
+      "n_observations": 85582,
+      "beats_persistence": true
+    },
+    {
+      "name": "ABPs",
+      "model_mae": 0.3895740211009979,
+      "persistence_mae": 0.4615628123283386,
+      "improvement_pct": 15.596748547439422,
+      "n_observations": 10766200,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_SO2",
+      "model_mae": 0.49162235856056213,
+      "persistence_mae": 0.5786710381507874,
+      "improvement_pct": 15.042860943654567,
+      "n_observations": 132260,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_pCO2",
+      "model_mae": 0.5519424676895142,
+      "persistence_mae": 0.639768660068512,
+      "improvement_pct": 13.727804730164905,
+      "n_observations": 125841,
+      "beats_persistence": true
+    },
+    {
+      "name": "OUTurine/h",
+      "model_mae": 0.5963689684867859,
+      "persistence_mae": 0.6889932751655579,
+      "improvement_pct": 13.443426810880743,
+      "n_observations": 279554,
+      "beats_persistence": true
+    },
+    {
+      "name": "ZVD",
+      "model_mae": 0.4947528541088104,
+      "persistence_mae": 0.5687203407287598,
+      "improvement_pct": 13.005950609251505,
+      "n_observations": 9434572,
+      "beats_persistence": true
+    },
+    {
+      "name": "gamma-GT",
+      "model_mae": 0.5102469325065613,
+      "persistence_mae": 0.5854354500770569,
+      "improvement_pct": 12.843178109661624,
+      "n_observations": 9909,
+      "beats_persistence": true
+    },
+    {
+      "name": "platelet count",
+      "model_mae": 0.5587313175201416,
+      "persistence_mae": 0.6410059928894043,
+      "improvement_pct": 12.83524277181881,
+      "n_observations": 47889,
+      "beats_persistence": true
+    },
+    {
+      "name": "K+",
+      "model_mae": 0.6591329574584961,
+      "persistence_mae": 0.7457144856452942,
+      "improvement_pct": 11.610546643984787,
+      "n_observations": 137998,
+      "beats_persistence": true
+    },
+    {
+      "name": "v-Lac",
+      "model_mae": 0.4538993835449219,
+      "persistence_mae": 0.5129220485687256,
+      "improvement_pct": 11.50714132654318,
+      "n_observations": 4695,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_COHb",
+      "model_mae": 0.6414685845375061,
+      "persistence_mae": 0.7196803689002991,
+      "improvement_pct": 10.867572292169614,
+      "n_observations": 132260,
+      "beats_persistence": true
+    },
+    {
+      "name": "SpO2",
+      "model_mae": 0.4569706916809082,
+      "persistence_mae": 0.5094590187072754,
+      "improvement_pct": 10.30275745428032,
+      "n_observations": 10903426,
+      "beats_persistence": true
+    },
+    {
+      "name": "alkaline phosphatase",
+      "model_mae": 0.49116581678390503,
+      "persistence_mae": 0.547318696975708,
+      "improvement_pct": 10.259631271886782,
+      "n_observations": 10174,
+      "beats_persistence": true
+    },
+    {
+      "name": "Ca2+ total",
+      "model_mae": 0.4787755310535431,
+      "persistence_mae": 0.5309078693389893,
+      "improvement_pct": 9.819469873436592,
+      "n_observations": 2001,
+      "beats_persistence": true
+    },
+    {
+      "name": "PAPm",
+      "model_mae": 0.3805241882801056,
+      "persistence_mae": 0.41443464159965515,
+      "improvement_pct": 8.182340450272285,
+      "n_observations": 2844124,
+      "beats_persistence": true
+    },
+    {
+      "name": "PAPd",
+      "model_mae": 0.44956913590431213,
+      "persistence_mae": 0.48867201805114746,
+      "improvement_pct": 8.001866426234084,
+      "n_observations": 2725129,
+      "beats_persistence": true
+    },
+    {
+      "name": "ETCO2",
+      "model_mae": 0.31768032908439636,
+      "persistence_mae": 0.34519416093826294,
+      "improvement_pct": 7.970538023899931,
+      "n_observations": 6296812,
+      "beats_persistence": true
+    },
+    {
+      "name": "PAPs",
+      "model_mae": 0.36893585324287415,
+      "persistence_mae": 0.40013179183006287,
+      "improvement_pct": 7.796415887002983,
+      "n_observations": 2845355,
+      "beats_persistence": true
+    },
+    {
+      "name": "Stabk. Neut.",
+      "model_mae": 0.7884100079536438,
+      "persistence_mae": 0.8513844609260559,
+      "improvement_pct": 7.396711575392678,
+      "n_observations": 13000,
+      "beats_persistence": true
+    },
+    {
+      "name": "Segm. Neut.",
+      "model_mae": 0.7736504673957825,
+      "persistence_mae": 0.8318425416946411,
+      "improvement_pct": 6.995563629182621,
+      "n_observations": 13000,
+      "beats_persistence": true
+    },
+    {
+      "name": "Mg_lab",
+      "model_mae": 0.7370444536209106,
+      "persistence_mae": 0.7917714715003967,
+      "improvement_pct": 6.911971427283059,
+      "n_observations": 32682,
+      "beats_persistence": true
+    },
+    {
+      "name": "factor X",
+      "model_mae": 0.74286288022995,
+      "persistence_mae": 0.7819938659667969,
+      "improvement_pct": 5.004001621990783,
+      "n_observations": 1430,
+      "beats_persistence": true
+    },
+    {
+      "name": "Ca2+ ionizied",
+      "model_mae": 0.6614456176757812,
+      "persistence_mae": 0.6949774622917175,
+      "improvement_pct": 4.8248823070267015,
+      "n_observations": 131064,
+      "beats_persistence": true
+    },
+    {
+      "name": "Factor V",
+      "model_mae": 0.7317443490028381,
+      "persistence_mae": 0.7653677463531494,
+      "improvement_pct": 4.393103512725904,
+      "n_observations": 1394,
+      "beats_persistence": true
+    },
+    {
+      "name": "Factor VII",
+      "model_mae": 0.6529406309127808,
+      "persistence_mae": 0.6818681359291077,
+      "improvement_pct": 4.242389912664057,
+      "n_observations": 1430,
+      "beats_persistence": true
+    },
+    {
+      "name": "lymphocyte",
+      "model_mae": 0.4909611940383911,
+      "persistence_mae": 0.5108417272567749,
+      "improvement_pct": 3.891720695007128,
+      "n_observations": 17202,
+      "beats_persistence": true
+    },
+    {
+      "name": "MCHC",
+      "model_mae": 0.7427008152008057,
+      "persistence_mae": 0.7666152119636536,
+      "improvement_pct": 3.119478506249851,
+      "n_observations": 48321,
+      "beats_persistence": true
+    },
+    {
+      "name": "C-reactive protein",
+      "model_mae": 0.739861786365509,
+      "persistence_mae": 0.7601118087768555,
+      "improvement_pct": 2.6640847014246516,
+      "n_observations": 39155,
+      "beats_persistence": true
+    },
+    {
+      "name": "a_MetHb",
+      "model_mae": 0.7481666803359985,
+      "persistence_mae": 0.7680361866950989,
+      "improvement_pct": 2.58705341015244,
+      "n_observations": 132224,
+      "beats_persistence": true
+    },
+    {
+      "name": "AMYL-S",
+      "model_mae": 0.9616808295249939,
+      "persistence_mae": 0.9857729077339172,
+      "improvement_pct": 2.443978528919599,
+      "n_observations": 1842,
+      "beats_persistence": true
+    },
+    {
+      "name": "aPTT",
+      "model_mae": 0.6241478323936462,
+      "persistence_mae": 0.6308121681213379,
+      "improvement_pct": 1.056469114655656,
+      "n_observations": 10986,
+      "beats_persistence": true
+    },
+    {
+      "name": "Urea",
+      "model_mae": 0.704391598701477,
+      "persistence_mae": 0.7112482190132141,
+      "improvement_pct": 0.9640263593559406,
+      "n_observations": 40390,
+      "beats_persistence": true
+    },
+    {
+      "name": "phosphate",
+      "model_mae": 0.7405495643615723,
+      "persistence_mae": 0.7464572787284851,
+      "improvement_pct": 0.7914336875348149,
+      "n_observations": 34514,
+      "beats_persistence": true
+    },
+    {
+      "name": "creatinine",
+      "model_mae": 0.7610805630683899,
+      "persistence_mae": 0.7620728015899658,
+      "improvement_pct": 0.13020258950401375,
+      "n_observations": 42890,
+      "beats_persistence": true
+    },
+    {
+      "name": "MCV",
+      "model_mae": 0.7222586274147034,
+      "persistence_mae": 0.723058819770813,
+      "improvement_pct": 0.11066767104276343,
+      "n_observations": 48393,
+      "beats_persistence": true
+    },
+    {
+      "name": "albumin",
+      "model_mae": 0.7436325550079346,
+      "persistence_mae": 0.7439258098602295,
+      "improvement_pct": 0.03941990564220177,
+      "n_observations": 2146,
+      "beats_persistence": true
+    },
+    {
+      "name": "MCH",
+      "model_mae": 0.6985725164413452,
+      "persistence_mae": 0.6970458030700684,
+      "improvement_pct": -0.21902626262901848,
+      "n_observations": 48357,
+      "beats_persistence": false
+    },
+    {
+      "name": "CO",
+      "model_mae": 0.360376238822937,
+      "persistence_mae": 0.35794487595558167,
+      "improvement_pct": -0.6792562292907478,
+      "n_observations": 2797021,
+      "beats_persistence": false
+    },
+    {
+      "name": "Neutr",
+      "model_mae": 0.6275737285614014,
+      "persistence_mae": 0.6226846575737,
+      "improvement_pct": -0.7851600209248355,
+      "n_observations": 17221,
+      "beats_persistence": false
+    },
+    {
+      "name": "HR",
+      "model_mae": 0.2967837452888489,
+      "persistence_mae": 0.29284217953681946,
+      "improvement_pct": -1.3459692720029892,
+      "n_observations": 11173099,
+      "beats_persistence": false
+    },
+    {
+      "name": "urinary creatinin",
+      "model_mae": 0.8217412233352661,
+      "persistence_mae": 0.804871141910553,
+      "improvement_pct": -2.095997799681082,
+      "n_observations": 1332,
+      "beats_persistence": false
+    },
+    {
+      "name": "glucose",
+      "model_mae": 0.648490846157074,
+      "persistence_mae": 0.6339779496192932,
+      "improvement_pct": -2.289180017458947,
+      "n_observations": 242533,
+      "beats_persistence": false
+    },
+    {
+      "name": "total white blood cell count",
+      "model_mae": 0.5783177018165588,
+      "persistence_mae": 0.5602903366088867,
+      "improvement_pct": -3.2175042169710233,
+      "n_observations": 48509,
+      "beats_persistence": false
+    },
+    {
+      "name": "ST1",
+      "model_mae": 0.30459702014923096,
+      "persistence_mae": 0.2885487675666809,
+      "improvement_pct": -5.561712398872554,
+      "n_observations": 7913075,
+      "beats_persistence": false
+    },
+    {
+      "name": "ASAT",
+      "model_mae": 0.4668562710285187,
+      "persistence_mae": 0.4419252276420593,
+      "improvement_pct": -5.6414619096270435,
+      "n_observations": 25315,
+      "beats_persistence": false
+    },
+    {
+      "name": "Spitzendruck",
+      "model_mae": 0.2352774739265442,
+      "persistence_mae": 0.22137048840522766,
+      "improvement_pct": -6.28222199874231,
+      "n_observations": 6392066,
+      "beats_persistence": false
+    },
+    {
+      "name": "OUT",
+      "model_mae": 0.31719228625297546,
+      "persistence_mae": 0.2967945635318756,
+      "improvement_pct": -6.87267397298843,
+      "n_observations": 687906,
+      "beats_persistence": false
+    },
+    {
+      "name": "Fibrinogen",
+      "model_mae": 0.9092756509780884,
+      "persistence_mae": 0.8498672842979431,
+      "improvement_pct": -6.990311049474185,
+      "n_observations": 5273,
+      "beats_persistence": false
+    },
+    {
+      "name": "ALAT",
+      "model_mae": 0.5535195469856262,
+      "persistence_mae": 0.5162410736083984,
+      "improvement_pct": -7.221136651653937,
+      "n_observations": 28964,
+      "beats_persistence": false
+    },
+    {
+      "name": "SvO2(m)",
+      "model_mae": 0.509135901927948,
+      "persistence_mae": 0.4722037613391876,
+      "improvement_pct": -7.8212296496790845,
+      "n_observations": 2842072,
+      "beats_persistence": false
+    },
+    {
+      "name": "INR",
+      "model_mae": 0.8400020599365234,
+      "persistence_mae": 0.7672338485717773,
+      "improvement_pct": -9.484489181519518,
+      "n_observations": 33792,
+      "beats_persistence": false
+    },
+    {
+      "name": "Troponin-T",
+      "model_mae": 1.0410151481628418,
+      "persistence_mae": 0.9006200432777405,
+      "improvement_pct": -15.58871645518165,
+      "n_observations": 28335,
+      "beats_persistence": false
+    },
+    {
+      "name": "Plateaudruck",
+      "model_mae": 0.32967209815979004,
+      "persistence_mae": 0.284738689661026,
+      "improvement_pct": -15.780577115198536,
+      "n_observations": 1635679,
+      "beats_persistence": false
+    },
+    {
+      "name": "ST2",
+      "model_mae": 0.32756507396698,
+      "persistence_mae": 0.27728214859962463,
+      "improvement_pct": -18.134209368075926,
+      "n_observations": 4740663,
+      "beats_persistence": false
+    },
+    {
+      "name": "ST3",
+      "model_mae": 0.3325214087963104,
+      "persistence_mae": 0.2758970856666565,
+      "improvement_pct": -20.523711946007438,
+      "n_observations": 4417764,
+      "beats_persistence": false
+    },
+    {
+      "name": "creatine kinase-MB",
+      "model_mae": 0.8057656288146973,
+      "persistence_mae": 0.6496413946151733,
+      "improvement_pct": -24.032371627427906,
+      "n_observations": 31834,
+      "beats_persistence": false
+    },
+    {
+      "name": "T Central",
+      "model_mae": 0.3312097191810608,
+      "persistence_mae": 0.22215168178081512,
+      "improvement_pct": -49.0917001059876,
+      "n_observations": 3147906,
+      "beats_persistence": false
+    },
+    {
+      "name": "creatine kinase",
+      "model_mae": 0.4468686878681183,
+      "persistence_mae": 0.27080944180488586,
+      "improvement_pct": -65.01222589945017,
+      "n_observations": 34917,
+      "beats_persistence": false
+    },
+    {
+      "name": "ICP",
+      "model_mae": 0.5951951146125793,
+      "persistence_mae": 0.3466132879257202,
+      "improvement_pct": -71.71733899022665,
+      "n_observations": 239499,
+      "beats_persistence": false
+    }
+  ]
+}

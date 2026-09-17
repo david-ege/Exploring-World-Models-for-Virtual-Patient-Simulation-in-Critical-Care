@@ -1,7 +1,7 @@
 # cem.py
 import os
 import sys
-sys.path.append('/home/bbe9928/thesis_work/hirid_jepa')
+sys.path.append('/home/bbe9928/thesis_work/world_model')
 
 import joblib
 import torch
