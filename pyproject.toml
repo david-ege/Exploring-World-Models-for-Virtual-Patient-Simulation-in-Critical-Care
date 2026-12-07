@@ -1,0 +1,15 @@
+[project]
+name = "world-model"
+version = "0.1.0"
+
+[tool.setuptools]
+py-modules = ["config"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["data*", "models*", "training*", "evaluation*"]
+exclude = ["exploration*", "logs*", "checkpoints*", "results*"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"

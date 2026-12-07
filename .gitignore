@@ -22,4 +22,9 @@ __pycache__/
 
 # Environment
 .env
+*.logresults/**/*.pt
+results/**/per_patient_*.csv
+results/**/cem_eval_*.json
+results/**/*.npz
 *.log
+train_iql_*_log.txt

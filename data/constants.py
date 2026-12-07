@@ -1,6 +1,9 @@
+#contants.py
+## contains information about indices of the used HiRID dataset 
+# ## as well as different sets of actions and measurements for the varying tasks that subsets of the world model depend on
 DATETIME_IDX = [0]
 
-DEMOGRAPHIC_IDX = [46, 198, 199, 200, 201]  # Weight, admissiontime, age, sex, height
+DEMOGRAPHIC_IDX = [46, 198, 199, 200, 201]  # weight, admissiontime, age, sex, height
 
 MEASUREMENT_IDX = [
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
@@ -35,7 +38,7 @@ TOP_14_STATISTICAL_RELEVANCE_TREATMENT_IDX   = [4, 8, 25, 27, 34, 35, 39, 52, 53
 TOP_10_LLM_MEASUREMENT_IDX = [36, 1, 78, 50, 114, 98, 94, 105, 113, 108]
 TOP_10_LLM_TREATMENT_IDX   = [61, 97, 27, 49, 4, 75, 92, 30, 99, 36]
 
-#Treatment optimization subset
+#treatment optimization subset for cross-entropy method
 CEM_TREATMENT_LOCAL_IDX = [
     1,   # IN
     14,  # norepinephrine
@@ -48,12 +51,29 @@ CEM_TREATMENT_LOCAL_IDX = [
 ]
 
 CONTINUOUS_CEM = [1, 14, 15, 16, 44, 58]  # IN, norepi, epi, dobutamine, propofol, heparin
-BINARY_CEM     = [34, 47]               #Einmalige Medikamentengabe loop diuretics, insulin
+BINARY_CEM     = [34, 47]               #loop diuretics, insulin
 
 CEM_TREATMENT_NAMES = [
     'IN', 'norepinephrine', 'epinephrine', 'dobutamine',
     'Loop diuretics', 'Propofol', 'Insulin Kurzwirksam', 'Heparin'
 ]
+
+MV_TREATMENTS = [
+    {'name': 'TV',   'local_idx': 7, 'type': 'continuous'},
+    {'name': 'Peep', 'local_idx': 5, 'type': 'continuous'},
+    {'name': 'FIO2', 'local_idx': 4, 'type': 'continuous'},
+]
+
+CARDIOVASCULAR_TREATMENTS = [
+    {'name': 'IN',                      'local_idx': 1,  'type': 'continuous'},
+    {'name': 'Incrys',                  'local_idx': 2, 'type': 'continuous'}, #not suggested by jens but possibly fitting too
+    {'name': 'Incolloid',               'local_idx': 3, 'type': 'continuous'}, #looks continuous in data
+    {'name': 'vasodilatators',         'local_idx': 22, 'type': 'continuous'}, #looks continuous in data
+    {'name': 'Amiodaron',               'local_idx': 30, 'type': 'continuous'}, #looks continuous in data
+    {'name': 'Loop diuretics',         'local_idx': 34, 'type': 'binary'}, #does look binary in data   #administration of diuretics, flow rate, pharma
+    {'name': 'ACE Inhibitors',         'local_idx': 23, 'type': 'binary'}, #does look binary in data  #administration of antihypertensive agent, flow rate, pharma
+]
+
 CEM_TREATMENTS = [
     {'name': 'IN',                  'local_idx': 1,  'type': 'continuous'},
     {'name': 'norepinephrine',      'local_idx': 14, 'type': 'continuous'},
@@ -101,4 +121,16 @@ SOFA_TREAT_GLOBAL = {
     'norepinephrine': 118,
     'epinephrine':    119,
     'dobutamine':     120,
+}
+#for mechanical ventilation task, similar to meddreamer
+MAP_SPO_REWARD_GLOBAL = {
+    'SpO2': 20,
+    'MAP': 5,
+}
+#for CV - cardiovascular - task
+CV_REWARD_GLOBAL = {
+    'MAP': 5,
+    'ST1': 16,
+    'FiO2': 35,
+    'PaO2': 55,
 }

@@ -51,13 +51,11 @@ def decode_and_score(measurements, treatments, datetime_, demographics, context_
                          verbose=False)['total'] or 0
     return mortality, sofa
 
-# reuse the same real observed action values across the whole test set as the draw pool —
-# ensures a random candidate is at least dosed like something a real patient actually received
 with h5py.File(config.DATA_PATH, 'r') as f:
     data, mask, windows = f['data']['test'][:], f['mask']['test'][:], f['windows']['test'][:]
 
 action_global_idx = [TREATMENT_IDX[li] for li in action_local_idx]
-pool = [data[:, gi][mask[:, gi] == 1] for gi in action_global_idx]  # real observed values, per drug
+pool = [data[:, gi][mask[:, gi] == 1] for gi in action_global_idx]  
 
 results = []
 for start, end, pid in windows:
@@ -87,7 +85,7 @@ for start, end, pid in windows:
     for _ in range(N_RANDOM_DRAWS):
         cand = real_future.clone(); cand_mask = real_mask.clone()
         for li, values in zip(action_local_idx, pool):
-            draw = rng.choice(values)   # a genuinely real, historically-observed dose for this drug — not synthetic noise
+            draw = rng.choice(values)   
             cand[0, :, li] = float(draw); cand_mask[0, :, li] = 1.0
         m, _ = decode_and_score(measurements, treatments, datetime_, demographics,
                                  context_mask, treatment_mask, delta_t_t, cand, future_dt, cand_mask)

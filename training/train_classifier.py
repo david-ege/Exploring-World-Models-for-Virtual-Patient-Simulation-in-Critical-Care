@@ -1,13 +1,13 @@
 # train_mortality_gru.py
 import sys
-sys.path.append('/home/bbe9928/world_model/hirid_jepa')
+import os
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 import torch
 import torch.nn as nn
 import numpy as np
 import argparse
 import json
-import os
 from torch.utils.data import DataLoader
 from sklearn.metrics import roc_auc_score
 from datetime import datetime as dt
@@ -19,19 +19,16 @@ from models.gru_predictor import GRUPredictor
 from data.constants import N_MEASUREMENTS, N_TREATMENTS, MEASUREMENT_IDX
 
 
-def load_predictor(device):
-    checkpoint = torch.load(config.get_checkpoint_path(), map_location=device)
-    cfg        = checkpoint['config']
+def load_predictor(device, checkpoint_name):
+    checkpoint = torch.load(config.get_checkpoint_path(checkpoint_name), map_location=device)
+    cfg = checkpoint['config']
     model = GRUPredictor(
-        hidden_dim=cfg['hidden_dim'],
-        num_layers=cfg['num_layers'],
-        dropout=cfg['dropout'],
-        target_steps=cfg['target_steps'],
-        encoder_dim=cfg['encoder_dim'],
-        n_measurements=cfg['n_measurements'],
-        n_treatments=cfg['n_treatments'],
-        use_context_mask=cfg.get('uses_context_mask', False),
-        use_delta_t=cfg.get('uses_delta_t', False)
+        hidden_dim=cfg['hidden_dim'], num_layers=cfg['num_layers'], dropout=cfg['dropout'],
+        target_steps=cfg['target_steps'], n_measurements=cfg['n_measurements'],
+        n_treatments=cfg['n_treatments'], use_context_mask=cfg.get('uses_context_mask', False),
+        use_treatment_mask=cfg.get('uses_treatment_mask', False),
+        use_future_treatment_mask=cfg.get('uses_future_treatment_mask', False),
+        use_delta_t=cfg.get('uses_delta_t', False), use_pat_summary=cfg.get('uses_pat_summary', False),
     ).to(device)
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
@@ -39,41 +36,54 @@ def load_predictor(device):
 
 
 def get_classifier_input(batch, data_mode, predictor, pred_cfg, device):
-    """
-    Returns (measurements, context_mask, datetime, demographics, delta_t)
-    """
     use_context_mask = pred_cfg.get('uses_context_mask', False) if pred_cfg else False
-    use_delta_t      = pred_cfg.get('uses_delta_t', False)      if pred_cfg else False
+    use_treatment_mask = pred_cfg.get('uses_treatment_mask', False) if pred_cfg else False
+    use_future_treatment_mask = pred_cfg.get('uses_future_treatment_mask', False) if pred_cfg else False
+    use_delta_t = pred_cfg.get('uses_delta_t', False) if pred_cfg else False
 
-    datetime     = batch['datetime'].to(device)
+    datetime_ = batch['datetime'].to(device)
     demographics = batch['demographics'].to(device)
-    delta_t      = batch['delta_t'].to(device)
+    delta_t = batch['delta_t'].to(device)
 
     if data_mode == 'real':
         return (batch['measurements'].to(device),
                 batch['context_mask'].to(device),
-                datetime, demographics, delta_t)
+                datetime_, demographics, delta_t)
+
+    context_steps = pred_cfg['context_steps']
+    target_steps = pred_cfg['target_steps']
+    tail_len = context_steps - target_steps   # 72 - 36 = 36, the part of prev_* that stays real
 
     with torch.no_grad():
         predicted = predictor(
-            batch['prev_measurements'].to(device),
-            batch['prev_treatments'].to(device),
-            batch['prev_datetime'].to(device),
-            demographics,
-            batch['prev_context_mask'].to(device) if use_context_mask else None,
-            batch['prev_delta_t'].to(device)      if use_delta_t      else None
-        )
-    pred_mask = torch.ones_like(predicted)
+            measurements=batch['prev_measurements'].to(device),
+            treatments=batch['prev_treatments'].to(device),
+            datetime=batch['prev_datetime'].to(device),
+            demographics=demographics,
+            future_treatments=batch['treatments'].to(device),
+            future_datetime=datetime_,
+            context_mask=batch['prev_context_mask'].to(device) if use_context_mask else None,
+            treatment_mask=batch['prev_treatment_mask'].to(device) if use_treatment_mask else None,
+            future_treatments_mask=batch['treatment_mask'].to(device) if use_future_treatment_mask else None,
+            delta_t=batch['prev_delta_t'].to(device) if use_delta_t else None,
+            teacher_forcing_prob=0.0,
+        )   # shape: (B, target_steps, n_measurements) — 36 frames, not 72
+
+    # pad to context_steps: real tail of prev_measurements (36 frames) + predicted (36 frames) = 72
+    predicted_full = torch.cat([batch['prev_measurements'][:, -tail_len:].to(device), predicted], dim=1)
+    pred_mask_tail = batch['prev_context_mask'][:, -tail_len:].to(device)
+    pred_mask_new  = torch.ones_like(predicted)
+    pred_mask_full = torch.cat([pred_mask_tail, pred_mask_new], dim=1)
 
     if data_mode == 'predicted':
-        return predicted, pred_mask, datetime, demographics, delta_t
+        return predicted_full, pred_mask_full, datetime_, demographics, delta_t
 
-    # 'both' — double everything along batch dimension
-    return (torch.cat([batch['measurements'].to(device), predicted],        dim=0),
-            torch.cat([batch['context_mask'].to(device), pred_mask],        dim=0),
-            torch.cat([datetime,     datetime],     dim=0),
+    return (torch.cat([batch['measurements'].to(device), predicted_full], dim=0),
+            torch.cat([batch['context_mask'].to(device), pred_mask_full], dim=0),
+            torch.cat([datetime_, datetime_], dim=0),
             torch.cat([demographics, demographics], dim=0),
-            torch.cat([delta_t,      delta_t],      dim=0))
+            torch.cat([delta_t, delta_t], dim=0))
+
 
 def train_gru_classifier():
     device = torch.device(config.DEVICE if torch.cuda.is_available() else 'cpu')
@@ -83,15 +93,17 @@ def train_gru_classifier():
     parser.add_argument('--data_mode', type=str, default='real',
                         choices=['real', 'predicted', 'both'],
                         help='Train on real, predicted, or both')
+    parser.add_argument('--wm_checkpoint', type=str,
+                        default='gru_ctx72_tgt36_h256_l2_10_09_22-50.pt',
+                        help='World model checkpoint used to generate predicted states')
     args = parser.parse_args()
 
     need_prev = args.data_mode in ['predicted', 'both']
 
-    # Load predictor if needed
     predictor = pred_cfg = None
     if need_prev:
-        print(f"Loading predictor for data_mode='{args.data_mode}'...")
-        predictor, pred_cfg = load_predictor(device)
+        print(f"Loading predictor for data_mode='{args.data_mode}': {args.wm_checkpoint}")
+        predictor, pred_cfg = load_predictor(device, args.wm_checkpoint)
 
     print("Loading datasets...")
     train_ds = mortality_dataset.MortalityDataset(
@@ -103,6 +115,20 @@ def train_gru_classifier():
     test_ds  = mortality_dataset.MortalityDataset(
         config.DATA_PATH, 'test',  config.CONTEXT_STEPS, config.TARGET_STEPS,
         include_prev_window=need_prev)
+
+    # --- fail fast, with a clear message, rather than deep inside the training loop ---
+    if need_prev:
+        sample = train_ds[0]
+        required = {'treatments', 'treatment_mask'} if pred_cfg and pred_cfg.get('uses_future_treatment_mask', False) \
+                   else {'treatments'}
+        missing = required - set(sample.keys())
+        if missing:
+            raise KeyError(
+                f"mortality_dataset.MortalityDataset is missing field(s) {missing}, needed to reconstruct "
+                f"'future_treatments'/'future_treatments_mask' for predicted-mode input. "
+                f"Available fields: {list(sample.keys())}. "
+                f"get_classifier_input()'s 'UNVERIFIED' lines need updating to match the real field names."
+            )
 
     train_loader = DataLoader(train_ds, batch_size=config.CLASSIFIER_BATCH_SIZE,
                               shuffle=True,  num_workers=4, pin_memory=True)
@@ -151,21 +177,18 @@ def train_gru_classifier():
         epochs_no_imp  = 0
 
         for epoch in range(config.CLASSIFIER_NUM_EPOCHS):
-            # Training
             model.train()
             train_loss = 0.0
             for batch in train_loader:
-                measurements, context_mask, datetime, demographics, delta_t = get_classifier_input(
+                measurements, context_mask, datetime_, demographics, delta_t = get_classifier_input(
                     batch, args.data_mode, predictor, pred_cfg, device)
 
-                labels       = batch['label'].to(device)
-
-                # For 'both' mode labels are duplicated to match doubled batch
+                labels = batch['label'].to(device)
                 if args.data_mode == 'both':
                     labels = labels.repeat(2)
 
                 optimizer.zero_grad()
-                pred = model(measurements, datetime, demographics,
+                pred = model(measurements, datetime_, demographics,
                              context_mask if config.CLASSIFIER_USE_CONTEXT_MASK else None,
                              delta_t      if config.CLASSIFIER_USE_DELTA_T      else None)
                 loss = criterion(pred, labels)
@@ -176,19 +199,17 @@ def train_gru_classifier():
                 train_loss += loss.item()
             train_loss /= len(train_loader)
 
-            # Validation — always on predicted states to measure real use-case performance
             model.eval()
             all_preds, all_labels = [], []
             with torch.no_grad():
                 for batch in val_loader:
-                    measurements, context_mask, datetime, demographics, delta_t = get_classifier_input(
+                    measurements, context_mask, datetime_, demographics, delta_t = get_classifier_input(
                         batch, args.data_mode, predictor, pred_cfg, device)
 
-                    pred = model(measurements, datetime, demographics,
+                    pred = model(measurements, datetime_, demographics,
                                  context_mask if config.CLASSIFIER_USE_CONTEXT_MASK else None,
                                  delta_t      if config.CLASSIFIER_USE_DELTA_T      else None)
 
-                    # For 'both', take only second half (predicted) for val metric
                     if args.data_mode == 'both':
                         b = pred.shape[0] // 2
                         pred = pred[b:]
@@ -211,16 +232,15 @@ def train_gru_classifier():
                     print(f"  Early stopping at epoch {epoch+1}")
                     break
 
-        # Test evaluation
         model.load_state_dict(best_state)
         model.eval()
         all_preds, all_labels = [], []
         with torch.no_grad():
             for batch in test_loader:
-                measurements, context_mask, datetime, demographics, delta_t = get_classifier_input(
+                measurements, context_mask, datetime_, demographics, delta_t = get_classifier_input(
                     batch, args.data_mode, predictor, pred_cfg, device)
 
-                pred = model(measurements, datetime, demographics,
+                pred = model(measurements, datetime_, demographics,
                              context_mask if config.CLASSIFIER_USE_CONTEXT_MASK else None,
                              delta_t      if config.CLASSIFIER_USE_DELTA_T      else None)
 
@@ -250,7 +270,6 @@ def train_gru_classifier():
         print(f"  hidden={r['hidden_dim']} dropout={r['dropout']} "
               f"val={r['val_auroc']:.4f} test={r['test_auroc']:.4f}")
 
-    # Checkpoint name includes data_mode
     mode_tag  = {'real': 'real_data',
                  'predicted': 'predicted_data',
                  'both': 'real_and_predicted_data'}[args.data_mode]
@@ -268,6 +287,7 @@ def train_gru_classifier():
                            f'gru_classifier_{mode_tag}_results.json'), 'w') as f:
         json.dump({
             'data_mode':      args.data_mode,
+            'wm_checkpoint':  args.wm_checkpoint if need_prev else None,
             'best_config':    best_overall_cfg,
             'best_val_auroc': best_overall_auroc,
             'test_auroc':     run_test_auroc,
@@ -278,6 +298,6 @@ def train_gru_classifier():
 if __name__ == '__main__':
     train_gru_classifier()
 
-#python train_classifier.py --grid --data_mode real
-#python train_classifier.py --data_mode predicted
-#python train_classifier.py --data_mode both
+# python train_mortality_gru.py --grid --data_mode real
+# python train_mortality_gru.py --data_mode predicted --wm_checkpoint gru_ctx72_tgt36_h256_l2_10_09_22-50.pt
+# python train_mortality_gru.py --data_mode both --wm_checkpoint gru_ctx72_tgt36_h256_l2_10_09_22-50.pt

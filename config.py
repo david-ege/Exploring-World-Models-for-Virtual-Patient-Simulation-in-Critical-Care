@@ -1,7 +1,6 @@
 # Configs for data, moedels, training and locations
 import data.constants as constants
 # Data
-#Const
 CARDIOVASCULAR_DATA_PATH = '/home/bbe9928/thesis_work/world_model/data/Cardiovascular_common_subset.h5'
 DATASET_DATA_PATH = '/home/bbe9928/thesis_work/world_model/data/common_stage_scaled.h5'
 CHECKPOINT_DIR = '/home/bbe9928/thesis_work/world_model/checkpoints'
@@ -9,9 +8,12 @@ RESULTS_DIR = '/home/bbe9928/thesis_work/world_model/results'
 
 DATA_PATH = CARDIOVASCULAR_DATA_PATH
 
+MORTALITY_LABELS_PATH = '/home/bbe9928/thesis_work/world_model/data/mortality_labels.json'
+
+
 #Checkpoints
-BEST_CHECKPOINT = 'gru_ctx72_tgt36_h256_l2_11_08_13-04.pt'  #'gru_ctx36_tgt36_h256_l2_07_07_22-35.pt' #'gru_ctx36_tgt36_h256_l1_08_06_15-44.pt' #model checkpoint used for mortality classifier
-BEST_CLASSIFIER_CHECKPOINT =  'gru_classifier_h64_do0.2_real_data_14_08_18-55.pt'  #'gru_classifier_h64_do0.2_real_and_predicted_data_08_07_11-36.pt'#'lr_predicted_classifier.pkl'  #used by world model / rl / cem
+BEST_CHECKPOINT = 'gru_ctx72_tgt36_h256_l2_10_09_22-50.pt' #'gru_ctx72_tgt36_h256_l2_11_08_13-04.pt'  #'gru_ctx36_tgt36_h256_l2_07_07_22-35.pt' #'gru_ctx36_tgt36_h256_l1_08_06_15-44.pt' #model checkpoint used for mortality classifier
+BEST_CLASSIFIER_CHECKPOINT =  'gru_classifier_h64_do0.2_real_and_predicted_data_21_09_20-57.pt'   #'gru_classifier_h64_do0.2_real_data_14_08_18-55.pt'  #'gru_classifier_h64_do0.2_real_and_predicted_data_08_07_11-36.pt'#'lr_predicted_classifier.pkl'  #used by world model / rl / cem
 def get_checkpoint_path(checkpoint = BEST_CHECKPOINT):
     return f"{CHECKPOINT_DIR}/{checkpoint}"
 
@@ -42,9 +44,9 @@ PRED_NUM_EPOCHS = 100 # Previously 50
 PRED_GRAD_CLIP = 1.0
 PRED_PATIENCE = 10
 
-# inverse sigmoid decay
+# scheduled sampling, uses inverse sigmoid decay
 PRED_SCHEDULED_SAMPLING_K = 15
-PRED_SCHEDULED_SAMPLING_ENABLED = True # Not needed with only 1 neccessary step with encoder decoder architecture
+PRED_SCHEDULED_SAMPLING_ENABLED = True
 PRED_SCHEDULED_SAMPLING_MIN_REAL = 0.5
 
 
@@ -76,20 +78,23 @@ CEM_ELITE_FRAC = .1
 CEM_INIT_STDEV = 1.0
 CEM_EXTRA_STDEV  = 0.5
 CEM_STDEV_DECAY_TIME = 25
-CEM_GAMMA_TREATMENT_SIZE = 0.02 #before: 0.04 ,0.08, 0.00
-CEM_GAMMA_SOFA = 1.0
+CEM_GAMMA_TREATMENT_SIZE = 0.0 #before: 0.02, 0.04 ,0.08, 0.00
+CEM_DENSE_GAMMA = 0.5
 CEM_NO_TREAT_OPTION_ENABLED = True
 CEM_DOSAGE_RESOLUTION = 3     # 1 = one value per 3h window (current behavior); 6 = one value per 30 min
 
 # --- IQL: action space (reuse the CEM-validated set) ---
-IQL_ACTIONS = constants.CEM_TREATMENTS          # ['IN', 'norepinephrine', 'epinephrine']
+IQL_ACTIONS = constants.MV_TREATMENTS          # ['IN', 'norepinephrine', 'epinephrine']
 IQL_ACTION_DIM = len(IQL_ACTIONS)          # derived, not hardcoded — stays in sync automatically
 IQL_SOFA_GAMMA = 6.0
+IQL_MORTALITY_GAMMA=1.0
+IQL_DENSE_GAMMA = 1.0
+IQL_DENSE_MORTALITY_GAMMA = 1.0
 IQL_SOFA_SUBDIMENSION = 'total'   # or 'cardiovascular', 'respiratory', etc.
 IQL_USE_PRECOMPUTED_SOFA = False   # toggle between live windowed compute_sofa and forward-filled precomputed version
 # --- IQL: network architecture ---
 
-IQL_WINDOW_STEPS = 12       #previously 36   # 12 for 1h like CEM
+IQL_WINDOW_STEPS = 36       #previously 36   # 12 for 1h like CEM
 IQL_HIDDEN_DIM = 256        # size of Q/V/actor's internal MLP layers — separate from PRED_HIDDEN_DIM,
                              # these are small standalone networks, not the GRU
 IQL_N_HIDDEN = 2            # number of hidden layers, matches CORL's default
@@ -142,7 +147,10 @@ IQL_SYNTHETIC_HOP_LEN = 12
 IQL_SYNTHETIC_N_HOPS = 3
 
 IQL_WORLD_MODEL_ROLLOUT_CHECKPOINT = 'gru_ctx72_tgt36_h256_l2_10_09_22-50.pt'
+                                    #'gru_ctx72_tgt36_h256_l2_10_09_22-50.pt'
 IQL_FALLBACK_ENCODER_CHECKPOINT = 'iql_04_09_17-46_step100000.pt'  # used only if a seed checkpoint has no encoder
 IQL_WM_FINETUNE_STEPS = 20000
 
 IQL_UNCERTAINTY_PENALTY = 0.1   # untested starting point — worth sweeping later, same caveat as every other new reward constant
+
+MAP_SPO_REWARD_SCALE = 0.125 # 1/8 -> showed a mean cumulative reward of about 1.0 for survivers whole patient trajectories, which is equivalent to baseline mortality weight

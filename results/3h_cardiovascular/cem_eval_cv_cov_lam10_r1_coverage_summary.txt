@@ -1,0 +1,16 @@
+
+=== cv_cov_lam10_r1: lam=10.0, floor=-5.556, world model gru_ctx72_tgt36_h256_l2_10_09_22-50.pt ===
+mortality improvement vs simulated baseline: +0.0341 ± 0.0075   (relative +14.3%, 73/100 patients improved)
+executed CEM actions in coverage: 100.0%   clinician actions in coverage: 97.0%
+mean log-density  CEM -3.97   clinician -1.61   floor -5.56
+  all executed steps in coverage   n=100  improvement +0.0341 ± 0.0075
+withholding (share of sub-block windows with the gate off):
+  IN       CEM   0.0%   clinician   0.0%   CEM off where clinician on   0.0%
+  Incrys   CEM   3.0%   clinician   1.0%   CEM off where clinician on   2.0%
+  Incolloid CEM  18.0%   clinician   7.0%   CEM off where clinician on  11.0%
+  vasodilatators CEM  71.0%   clinician  67.0%   CEM off where clinician on   6.0%
+  Amiodaron CEM  98.0%   clinician  97.0%   CEM off where clinician on   1.0%
+  Loop diuretics CEM  63.0%   clinician  91.0%   CEM off where clinician on   4.0%
+  ACE Inhibitors CEM  87.0%   clinician  92.0%   CEM off where clinician on   7.0%
+  CEM withheld a treatment the clinician gave  n= 27  improvement +0.0425 ± 0.0161
+  no such withholding                          n= 73  improvement +0.0310 ± 0.0084

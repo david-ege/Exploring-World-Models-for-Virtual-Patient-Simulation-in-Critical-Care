@@ -1,6 +1,6 @@
 # train_iql.py
 import sys
-sys.path.append('/home/bbe9928/world_model/hirid_jepa')
+sys.path.append('/home/bbe9928/thesis_work/world_model')
 
 import os
 import time
@@ -8,15 +8,19 @@ import csv
 import torch
 from torch.utils.data import DataLoader
 from datetime import datetime as dt
-
+import task_config
 import config
 from data.iql_dataset import IQLTransitionDataset
 from models.gru_predictor import GRUPredictor
-from models.iql import GaussianPolicy, MixtureDensityPolicy, TwinQ, ValueFunction, ImplicitQLearning
+from models.iql import MixtureDensityPolicy, TwinQ, ValueFunction, ImplicitQLearning
 
+import argparse
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--task', default=task_config.CURRENT_TASK)
+    return parser.parse_args()
 
-def load_predictor_for_finetuning(device):
-    predictor_name = "gru_ctx72_tgt36_h256_l2_10_09_22-50.pt" #world model that used resampling meaning encoder trained on synthetic data
+def load_predictor_for_finetuning(device, predictor_name = "gru_ctx72_tgt36_h256_l2_10_09_22-50.pt"):
     checkpoint = torch.load(config.get_checkpoint_path(predictor_name), map_location=device)
     cfg = checkpoint['config']
     predictor = GRUPredictor(
@@ -39,15 +43,17 @@ def load_predictor_for_finetuning(device):
 def train_iql():
     device = torch.device(config.DEVICE if torch.cuda.is_available() else 'cpu')
     print(f"Device: {device}")
-
+    args  = parse_args()
+    task = task_config.get_task(args.task)
+    #leave predictor at world model 
     encoder, pred_cfg = load_predictor_for_finetuning(device)
     context_steps = pred_cfg.get('context_steps', config.CONTEXT_STEPS)
     state_dim  = pred_cfg['hidden_dim']
-    action_dim = config.IQL_ACTION_DIM
-
+    action_dim = len(task.action_space)
+    
     print("Loading transition datasets...")
-    train_ds = IQLTransitionDataset(config.DATA_PATH, 'train', context_steps)
-    val_ds   = IQLTransitionDataset(config.DATA_PATH, 'val',   context_steps)
+    train_ds = IQLTransitionDataset(config.DATA_PATH, 'train', context_steps, action_space=task.action_space, reward_fn=task.reward_fn)
+    val_ds   = IQLTransitionDataset(config.DATA_PATH, 'val',   context_steps, action_space=task.action_space, reward_fn=task.reward_fn)
     train_loader = DataLoader(train_ds, batch_size=config.IQL_BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True)
 
     actor = MixtureDensityPolicy(state_dim, action_dim, config.IQL_HIDDEN_DIM, config.IQL_N_HIDDEN,
@@ -86,9 +92,8 @@ def train_iql():
 
     date_str = dt.now().strftime("%d_%m_%H-%M")
     os.makedirs(config.CHECKPOINT_DIR, exist_ok=True)
-    os.makedirs(config.RESULTS_DIR, exist_ok=True)
 
-    log_path = f"{config.RESULTS_DIR}/iql_{date_str}_log.csv"
+    log_path = f"{task.results_dir}/iql_{date_str}_log.csv"
     log_file = open(log_path, 'w', newline='')
     log_writer = csv.writer(log_file)
     log_writer.writerow(['step', 'value_loss', 'q_loss', 'actor_loss', 'v', 'q', 'max_component_weight'])
@@ -109,8 +114,9 @@ def train_iql():
 
                 with torch.no_grad():
                     sample_state = agent._encode(batch, prefix='', track_grad=False)   # reuse the batch already in hand
-                    pi, _, _, _ = agent.actor._params(sample_state)
-                    per_dim_weight = pi.max(-1).values.mean(dim=0)   # (action_dim,) — one number per drug
+                    gate_logit, pi, mu, std, log_var = agent.actor._params(sample_state)
+                    per_dim_weight = pi.max(-1).values.mean(dim=0)
+                    p_administer = torch.sigmoid(gate_logit).mean(dim=0)   # add this line
 
                 weight_str = ", ".join(f"{w:.3f}" for w in per_dim_weight.cpu().numpy())
                 print(f"step {step}/{config.IQL_MAX_TIMESTEPS} — v_loss={avg['value_loss']:.4f} "
@@ -147,6 +153,9 @@ def train_iql():
     elapsed = time.time() - start_time
     hours, rem = divmod(elapsed, 3600)
     minutes, seconds = divmod(rem, 60)
+
+    task_config.update_task_field(task.tag, encoder_checkpoint=ckpt_name, training_log=log_path)
+
     print(f"Training complete. Total time: {int(hours)}h {int(minutes)}m {int(seconds)}s "
           f"({elapsed/step:.3f}s/step avg)")
 

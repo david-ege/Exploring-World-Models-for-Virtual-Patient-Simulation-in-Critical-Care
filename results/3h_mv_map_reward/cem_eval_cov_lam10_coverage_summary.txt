@@ -1,0 +1,13 @@
+
+=== cov_lam10: lam=10.0, floor=-4.119, world model gru_ctx72_tgt36_h256_l2_10_09_22-50.pt ===
+mortality improvement vs simulated baseline: +0.0227 ± 0.0071   (relative +9.0%, 64/100 patients improved)
+executed CEM actions in coverage: 99.0%   clinician actions in coverage: 84.0%
+mean log-density  CEM -3.20   clinician -2.03   floor -4.12
+  all executed steps in coverage   n= 99  improvement +0.0226 ± 0.0072
+  some step outside coverage       n=  1  improvement +0.0352 ± 0.0000
+withholding (share of sub-block windows with the gate off):
+  TV       CEM  27.0%   clinician  23.0%   CEM off where clinician on   6.3%
+  Peep     CEM  24.7%   clinician  23.0%   CEM off where clinician on   5.3%
+  FIO2     CEM  28.0%   clinician  23.0%   CEM off where clinician on   7.3%
+  CEM withheld a treatment the clinician gave  n=  8  improvement +0.0825 ± 0.0596
+  no such withholding                          n= 92  improvement +0.0175 ± 0.0054

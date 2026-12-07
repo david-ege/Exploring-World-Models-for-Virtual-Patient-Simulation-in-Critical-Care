@@ -1,4 +1,4 @@
-# train.py
+# training/train.py
 import sys
 sys.path.append('/home/bbe9928/world_model/hirid_jepa')
 

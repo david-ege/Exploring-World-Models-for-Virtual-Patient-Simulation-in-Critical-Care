@@ -1,0 +1,12 @@
+;HiRID-benchmark (preprocessed);Cardiovascular subgroup
+Unique ICUs;1;1
+ICU admissions, n;33,898;2,367
+Age, years, mean (s.d.);63.5 (15.2);66.2 (13.6)
+Female sex, n (%);12,135 (35.8);713 (30.1)
+Weight, kg, mean (s.d.);"77.2 (15.5); n = 2,596 (7.7%)";"80.2 (15.6); n = 151 (6.4%)"
+Length of stay, h, median [IQR];22.8 [18.7–48.5];53.6 [37.1–95.9]
+Mechanical ventilation, n (%);20,390 (60.2);2,010 (84.9)
+Vasopressors, n (%);12,074 (35.6);1,382 (58.4)
+3-h decision windows, n;629,378;69,564
+ICU mortality, n (%);2,062 (6.1);411 (17.5)
+Missing mortality, n (%);238 (0.7);18 (0.8)

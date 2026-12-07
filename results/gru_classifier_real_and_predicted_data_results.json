@@ -1,17 +1,18 @@
 {
   "data_mode": "both",
+  "wm_checkpoint": "gru_ctx72_tgt36_h256_l2_10_09_22-50.pt",
   "best_config": {
     "hidden_dim": 64,
     "dropout": 0.2
   },
-  "best_val_auroc": 0.8112794612794612,
-  "test_auroc": 0.8645589383294301,
+  "best_val_auroc": 0.7869528619528618,
+  "test_auroc": 0.885413181666109,
   "grid_results": [
     {
       "hidden_dim": 64,
       "dropout": 0.2,
-      "val_auroc": 0.8112794612794612,
-      "test_auroc": 0.8645589383294301
+      "val_auroc": 0.7869528619528618,
+      "test_auroc": 0.885413181666109
     }
   ]
 }

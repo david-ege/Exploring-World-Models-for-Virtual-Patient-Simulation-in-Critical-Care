@@ -138,8 +138,7 @@ def evaluate(checkpoint_name=None, results_dir=None):
     active_global_idx  = [MEASUREMENT_IDX[i] for i in list(range(len(MEASUREMENT_IDX)))]
     measurement_names  = [all_columns[i] for i in active_global_idx]
 
-    # === Per-variable MAE on OBSERVED timesteps only (supervisor requirement) ===
-    print("\n=== Per-Variable MAE (observed timesteps only) ===")
+    print("\nPer-Variable MAE (observed timesteps only) ")
     model_maes = []
     pers_maes  = []
     names      = []

@@ -1,0 +1,157 @@
+{
+  "3h_vasopressor_sofa": {
+    "encoder_checkpoint": "iql_12_09_17-16_step100000.pt",
+    "action_space_name": "CEM_TREATMENTS",
+    "reward_fn_name": "sofa_delta_reward",
+    "train_cache": "/home/bbe9928/thesis_work/world_model/results/iql_cached_train_w36_finetuned.pt",
+    "val_cache": "/home/bbe9928/thesis_work/world_model/results/iql_cached_val_w36_finetuned.pt",
+    "sweep_results": "/home/bbe9928/thesis_work/world_model/results/iql_sweep_results_sweep4_mdn_actor.csv",
+    "training_log": "",
+    "policies": {
+      "best_improvement": [
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta10.0_gamma12.0_seed0.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta10.0_gamma12.0_seed1.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta10.0_gamma12.0_seed2.pt"
+      ],
+      "tchebycheff": [
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta15.0_gamma8.0_seed0.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta15.0_gamma8.0_seed1.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta15.0_gamma8.0_seed2.pt"
+      ],
+      "low_gamma_sofa": [
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta20.0_gamma4.0_seed0.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta20.0_gamma4.0_seed1.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta20.0_gamma4.0_seed2.pt"
+      ],
+      "finetuned_on_wm": [
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta10.0_gamma12.0_seed0_finetuned_on_wm.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta10.0_gamma12.0_seed1_finetuned_on_wm.pt",
+        "sweep_ckpt_sweep4_mdn_actor_tau0.8_beta10.0_gamma12.0_seed2_finetuned_on_wm.pt"
+      ]
+    },
+    "finetune_sets": {}
+  },
+  "1h_vasopressor_sofa": {
+    "encoder_checkpoint": "iql_12_09_17-16_step100000.pt",
+    "action_space_name": "CEM_TREATMENTS",
+    "reward_fn_name": "sofa_delta_reward",
+    "train_cache": "/home/bbe9928/thesis_work/world_model/results/iql_cached_train_w12_finetuned.pt",
+    "val_cache": "/home/bbe9928/thesis_work/world_model/results/iql_cached_val_w12_finetuned.pt",
+    "sweep_results": "/home/bbe9928/thesis_work/world_model/results/iql_sweep_results_sweep7_1h_windowed_final.csv",
+    "training_log": "",
+    "policies": {
+      "sweep7_final": [
+        "sweep_ckpt_sweep7_1h_windowed_final_windowed_fqe45000_beta15.0_gamma4.0_seed0.pt",
+        "sweep_ckpt_sweep7_1h_windowed_final_windowed_fqe45000_beta15.0_gamma4.0_seed1.pt",
+        "sweep_ckpt_sweep7_1h_windowed_final_windowed_fqe45000_beta15.0_gamma4.0_seed2.pt"
+      ]
+    },
+    "finetune_sets": {}
+  },
+  "3h_mv_map_reward": {
+    "action_space_name": "MV_TREATMENTS",
+    "reward_fn_name": "map_spo_reward",
+    "encoder_checkpoint": "iql_02_10_15-34_step100000.pt",
+    "train_cache": "/home/bbe9928/thesis_work/world_model/results/3h_mv_map_reward/train.pt",
+    "val_cache": "/home/bbe9928/thesis_work/world_model/results/3h_mv_map_reward/val.pt",
+    "sweep_results": "/home/bbe9928/thesis_work/world_model/results/3h_mv_map_reward/fqe_ensemble_results_3h_mv_map_reward.csv",
+    "training_log": "/home/bbe9928/thesis_work/world_model/results/3h_mv_map_reward/iql_02_10_15-34_log.csv",
+    "policies": {
+      "dg1_b5": [
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta5.0_do0.1_dg1.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta5.0_do0.1_dg1.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta5.0_do0.1_dg1.0_mg1.0_tau0.7_seed2.pt"
+      ],
+      "dg1_b7": [
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2.pt"
+      ],
+      "dg05_b10": [
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta10.0_do0.1_dg0.5_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta10.0_do0.1_dg0.5_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta10.0_do0.1_dg0.5_mg1.0_tau0.7_seed2.pt"
+      ],
+      "dg1_b7_t08": [
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.8_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.8_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.8_seed2.pt"
+      ],
+      "control_dg2": [
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg2.0_mg1.0_tau0.8_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg2.0_mg1.0_tau0.8_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg2.0_mg1.0_tau0.8_seed2.pt"
+      ],
+      "dg1_b7_finetuned_on_wm": [
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0_finetuned_on_wm.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1_finetuned_on_wm.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2_finetuned_on_wm.pt"
+      ],
+      "dg1_b7_wmrank_t01": [
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0_wmrank_t01.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1_wmrank_t01.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2_wmrank_t01.pt"
+      ],
+      "dg1_b7_wmrank_t005": [
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0_wmrank_t005.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1_wmrank_t005.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2_wmrank_t005.pt"
+      ]
+    },
+    "finetune_sets": {
+      "dg1_b7": [
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_mv_map_reward_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2.pt"
+      ]
+    }
+  },
+  "3h_cardiovascular": {
+    "action_space_name": "CARDIOVASCULAR_TREATMENTS",
+    "reward_fn_name": "cv_reward",
+    "encoder_checkpoint": "iql_12_10_22-00_step100000.pt",
+    "train_cache": "/home/bbe9928/thesis_work/world_model/results/3h_cardiovascular/train.pt",
+    "val_cache": "/home/bbe9928/thesis_work/world_model/results/3h_cardiovascular/val.pt",
+    "sweep_results": "/home/bbe9928/thesis_work/world_model/results/3h_cardiovascular/fqe_ensemble_results_3h_cardiovascular.csv",
+    "training_log": "/home/bbe9928/thesis_work/world_model/results/3h_cardiovascular/iql_12_10_22-00_log.csv",
+    "policies": {
+      "cv_cons": [
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2.pt"
+      ],
+      "cv_mid": [
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg2.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg2.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg2.0_mg1.0_tau0.7_seed2.pt"
+      ],
+      "cv_aggr": [
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta5.0_do0.0_dg2.0_mg1.0_tau0.8_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta5.0_do0.0_dg2.0_mg1.0_tau0.8_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta5.0_do0.0_dg2.0_mg1.0_tau0.8_seed2.pt"
+      ],
+      "dg1_b7": [
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2.pt"
+      ],
+      "dg1_b7_wmrank_t005": [
+        "finetuned_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0_wmrank_t005.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1_wmrank_t005.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2_wmrank_t005.pt"
+      ],
+      "dg1_b7_wmrank_t01": [
+        "finetuned_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0_wmrank_t01.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1_wmrank_t01.pt",
+        "finetuned_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2_wmrank_t01.pt"
+      ]
+    },
+    "finetune_sets": {
+      "dg1_b7": [
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed0.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed1.pt",
+        "sweep_checkpoints/sweep_ckpt_3h_cardiovascular_beta7.0_do0.1_dg1.0_mg1.0_tau0.7_seed2.pt"
+      ]
+    }
+  }
+}

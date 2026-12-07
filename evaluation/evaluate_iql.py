@@ -50,7 +50,7 @@ val_ds   = IQLTransitionDataset(config.DATA_PATH, 'val',   pred_cfg['context_ste
 train_loader = torch.utils.data.DataLoader(train_ds, batch_size=config.IQL_BATCH_SIZE, shuffle=True)
 
 
-# ============================= 1. BEHAVIOR DENSITY =============================
+# behaviour density
 print("\n--- Training behavior density model ---")
 behavior = MixtureDensityBehavior(cfg['state_dim'], cfg['action_dim'], config.IQL_HIDDEN_DIM, config.IQL_N_HIDDEN,
                                    n_components=config.IQL_N_MIXTURE_COMPONENTS).to(device)
@@ -72,7 +72,7 @@ while step < 10000:
             break
 
 
-# ============================= 2. FQE =============================
+#  FQE 
 print("\n--- Training FQE critic ---")
 fqe_q = FQECritic(cfg['state_dim'], cfg['action_dim'], config.IQL_HIDDEN_DIM, config.IQL_N_HIDDEN).to(device)
 fqe_target = copy.deepcopy(fqe_q).requires_grad_(False)
@@ -104,7 +104,7 @@ while step < 20000:
             break
 
 
-# ============================= 3. Evaluate on held-out val patients =============================
+# Evaluation on val patients 
 print("\n--- Evaluating on val set ---")
 from collections import defaultdict
 by_pid = defaultdict(list)

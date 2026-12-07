@@ -1,4 +1,5 @@
 # data/dataset.py
+## dataset class for world model training
 import torch
 import numpy as np
 import h5py
@@ -6,7 +7,7 @@ import hdf5plugin
 from torch.utils.data import Dataset
 from data.constants import DATETIME_IDX, DEMOGRAPHIC_IDX, TREATMENT_IDX, MEASUREMENT_IDX
 
-
+# delta t, currently unused. inspired by GRU-D, shows last time a metric was observed, ie. becomes larger the longer it has been unobserved.
 def compute_delta_t(mask_window):
     T, V = mask_window.shape
     delta = np.zeros((T, V), dtype=np.float32)
@@ -101,9 +102,7 @@ class HiRIDDataset(Dataset):
             out['pat_summary'] = torch.tensor(self.pat_summary_full[t], dtype=torch.float32)
 
         if self.include_prev_window:
-        # Find the start of this patient's stay
-        # t is an absolute row index, need to find the patient's start
-        # to know if a previous window exists
+        # find the start of this patient's stay
             patient_start = self._get_patient_start(t)
             t_prev = t - self.target_steps
         
@@ -125,7 +124,7 @@ class HiRIDDataset(Dataset):
                 if self.include_pat_summary:
                     out['prev_summary'] = torch.tensor(self.pat_summary_full[t_prev], dtype=torch.float32)
             else:
-                # First window of stay — no previous window available
+                # first window of stay, there is no previous window available
                 out['prev_measurements'] = torch.zeros_like(out['measurements'])
                 out['prev_context_mask'] = torch.zeros_like(out['context_mask'])
                 out['prev_treatment_mask'] = torch.zeros_like(out['treatments'])

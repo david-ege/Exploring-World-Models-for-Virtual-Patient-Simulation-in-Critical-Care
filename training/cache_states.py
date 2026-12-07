@@ -1,12 +1,25 @@
-# cache_states.py — batched version
+# cache_states.py
+import sys, os
+sys.path.append('/home/bbe9928/thesis_work/world_model')
+
+import argparse
 import torch
 from torch.utils.data import DataLoader
+import task_config
 import config
 from data.iql_dataset import IQLTransitionDataset
 from models.gru_predictor import GRUPredictor
 
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--task', default=task_config.CURRENT_TASK)
+    return parser.parse_args()
+
+args = parse_args()
+task = task_config.get_task(args.task)
+
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-ckpt_name = 'iql_12_09_17-16_step100000.pt'
+ckpt_name = task.encoder_checkpoint
 ckpt = torch.load(config.get_checkpoint_path(ckpt_name), map_location=device)
 pred_cfg = ckpt['config']['predictor_checkpoint_cfg']
 
@@ -22,10 +35,10 @@ encoder.load_state_dict(ckpt['encoder_state_dict']); encoder.eval()
 BATCH = 512
 
 for split in ['train', 'val']:
-    ds = IQLTransitionDataset(config.DATA_PATH, split, pred_cfg['context_steps'])
+    ds = IQLTransitionDataset(config.DATA_PATH, split, pred_cfg['context_steps'], task.action_space, task.reward_fn)
     loader = DataLoader(ds, batch_size=BATCH, shuffle=False, num_workers=4)
 
-    states, next_states, actions, dones = [], [], [], []    
+    states, next_states, actions, observed_list, dones = [], [], [], [], []
 
     with torch.no_grad():
         for b in loader:
@@ -36,28 +49,31 @@ for split in ['train', 'val']:
             next_states.append(encoder.encode(measurements=b['next_measurements'], treatments=b['next_treatments'],
                 datetime=b['next_datetime'], demographics=b['demographics'], context_mask=b['next_context_mask'],
                 treatment_mask=b['next_treatment_mask'], delta_t=b['next_delta_t']).cpu())
-            actions.append(b['action'].cpu()); dones.append(b['done'].cpu())
+            actions.append(b['action'].cpu())
+            observed_list.append(b['observed'].cpu())   # NEW — from __getitem__
+            dones.append(b['done'].cpu())
 
-    SOFA_DIMS = ['total', 'cardiovascular', 'respiratory', 'coagulation', 'liver', 'renal', 'cns']
-    sofa_rewards_by_dim = {dim: [] for dim in SOFA_DIMS}
-    terminal_rewards = []
-
+    dense_rewards, terminal_rewards = [], []
     for i in range(len(ds)):
         t, next_t, pid, mortality, is_terminal = ds.samples[i]
-        before = ds._sofa_components(t - ds.window_steps, t)
-        after  = ds._sofa_components(t, next_t)
-        for dim in SOFA_DIMS:
-            sofa_rewards_by_dim[dim].append(((before[dim] or 0) - (after[dim] or 0)) / 24.0)
-        terminal_rewards.append((1.0 if mortality == 0 else -1.0) if is_terminal else 0.0)
+        terminal, dense = ds.reward_fn(ds, t, next_t, mortality, is_terminal)
+        dense_rewards.append(dense)
+        terminal_rewards.append(terminal)
 
-    save_dict = {'state': torch.cat(states), 'next_state': torch.cat(next_states),
-             'action': torch.cat(actions), 'done': torch.cat(dones),
-             'terminal_reward': torch.tensor(terminal_rewards)}
-    for dim in SOFA_DIMS:
-        save_dict[f'sofa_reward_{dim}'] = torch.tensor(sofa_rewards_by_dim[dim], dtype=torch.float32)
-    sofa_tag = "precomp" if config.IQL_USE_PRECOMPUTED_SOFA else "windowed"
-    # cache_states.py — add this one line to save_dict, right before torch.save
-    save_dict['source_encoder_checkpoint'] = ckpt_name   # whatever variable holds the filename you loaded from
-    torch.save(save_dict, f"{config.RESULTS_DIR}/iql_cached_{split}_w{config.IQL_WINDOW_STEPS}_finetuned_{sofa_tag}.pt")
+    save_dict = {
+        'state': torch.cat(states), 'next_state': torch.cat(next_states),
+        'action': torch.cat(actions), 'observed': torch.cat(observed_list),   # NEW
+        'done': torch.cat(dones),
+        'dense_reward': torch.tensor(dense_rewards, dtype=torch.float32),
+        'terminal_reward': torch.tensor(terminal_rewards, dtype=torch.float32),
+        'source_encoder_checkpoint': ckpt_name,
+    }
+
+    # NOTE: filenames simplified to live under task.results_dir instead of encoding the
+    # task tag in the name itself — the folder now does that job. Flag if you'd rather keep
+    # the old richer filenames.
+    path = f"{task.results_dir}/{split}.pt"
+    torch.save(save_dict, path)
+    task_config.update_task_field(task.tag, **{f'{split}_cache': path})
 
     print(f"{split}: cached {len(ds)} transitions")

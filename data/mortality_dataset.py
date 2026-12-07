@@ -5,6 +5,7 @@ sys.path.append('/home/bbe9928/thesis_work/hirid_jepa')
 import torch
 import numpy as np
 import json
+import config
 import h5py, hdf5plugin
 from torch.utils.data import Dataset, DataLoader
 from sklearn.linear_model import LogisticRegression
@@ -20,7 +21,7 @@ class MortalityDataset(Dataset):
     def __init__(self, h5_path, split, context_steps, target_steps,
                  include_prev_window=False):
 
-        with open('/home/bbe9928/thesis_work/hirid_jepa/data/mortality_labels.json') as f:
+        with open(config.MORTALITY_LABELS_PATH) as f:
             mortality_labels = json.load(f)
 
         self.context_steps       = context_steps
@@ -67,13 +68,14 @@ class MortalityDataset(Dataset):
             delta_t = np.zeros((self.context_steps, len(m_cols)), dtype=np.float32)
 
         out = {
-            'measurements': torch.tensor(context[:, m_cols],          dtype=torch.float32),
-            'treatments':   torch.tensor(context[:, t_cols],          dtype=torch.float32),
-            'datetime':     torch.tensor(context[:, DATETIME_IDX],    dtype=torch.float32),
-            'demographics': torch.tensor(context[0, DEMOGRAPHIC_IDX], dtype=torch.float32),
-            'context_mask': torch.tensor(context_mask[:, m_cols],     dtype=torch.float32),
-            'delta_t':      torch.tensor(delta_t,                     dtype=torch.float32),
-            'label':        torch.tensor(label,                       dtype=torch.float32),
+            'measurements':   torch.tensor(context[:, m_cols],          dtype=torch.float32),
+            'treatments':     torch.tensor(context[:, t_cols],          dtype=torch.float32),
+            'treatment_mask': torch.tensor(context_mask[:, t_cols],     dtype=torch.float32),   # NEW
+            'datetime':       torch.tensor(context[:, DATETIME_IDX],    dtype=torch.float32),
+            'demographics':   torch.tensor(context[0, DEMOGRAPHIC_IDX], dtype=torch.float32),
+            'context_mask':   torch.tensor(context_mask[:, m_cols],     dtype=torch.float32),
+            'delta_t':        torch.tensor(delta_t,                     dtype=torch.float32),
+            'label':          torch.tensor(label,                       dtype=torch.float32),
         }
 
         if self.include_prev_window:
@@ -83,20 +85,17 @@ class MortalityDataset(Dataset):
 
             if self.delta_t is not None:
                 prev_delta_t = self.delta_t[t_prev : t_prev + self.context_steps][:, m_cols] \
-                               / self.context_steps
+                            / self.context_steps
             else:
                 prev_delta_t = np.zeros((self.context_steps, len(m_cols)), dtype=np.float32)
 
             out.update({
-                'prev_measurements': torch.tensor(prev_context[:, m_cols],
-                                                  dtype=torch.float32),
-                'prev_treatments':   torch.tensor(prev_context[:, t_cols],
-                                                  dtype=torch.float32),
-                'prev_datetime':     torch.tensor(prev_context[:, DATETIME_IDX],
-                                                  dtype=torch.float32),
-                'prev_context_mask': torch.tensor(prev_context_mask[:, m_cols],
-                                                  dtype=torch.float32),
-                'prev_delta_t':      torch.tensor(prev_delta_t, dtype=torch.float32),
+                'prev_measurements':   torch.tensor(prev_context[:, m_cols],          dtype=torch.float32),
+                'prev_treatments':     torch.tensor(prev_context[:, t_cols],          dtype=torch.float32),
+                'prev_treatment_mask': torch.tensor(prev_context_mask[:, t_cols],     dtype=torch.float32),   # NEW
+                'prev_datetime':       torch.tensor(prev_context[:, DATETIME_IDX],    dtype=torch.float32),
+                'prev_context_mask':   torch.tensor(prev_context_mask[:, m_cols],     dtype=torch.float32),
+                'prev_delta_t':        torch.tensor(prev_delta_t,                     dtype=torch.float32),
             })
 
         return out

@@ -14,7 +14,7 @@ class LightEncoder(nn.Module):
         self.d_model = d_model
         self.n_vars = n_vars
         # One linear layer per variable would be too many parameters
-        # Instead use a shared projection + variable embedding
+        # Instead  projection + variable embedding
         self.value_proj = nn.Linear(1, d_model)
         self.var_embedding = nn.Embedding(n_vars, d_model)  # learned per-variable identity
         self.norm = nn.LayerNorm(d_model)

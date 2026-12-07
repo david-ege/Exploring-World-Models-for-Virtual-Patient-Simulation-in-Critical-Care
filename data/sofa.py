@@ -167,7 +167,7 @@ def compute_sofa(measurements, treatments, meas_mask, treat_mask,
     norepi  = get_treatment_value(treatments,   treat_mask, 'norepinephrine', 'max')
     epi     = get_treatment_value(treatments,   treat_mask, 'epinephrine',    'max')
     dobu    = get_treatment_value(treatments,   treat_mask, 'dobutamine',     'max')
-    # gru predicts values for every timestep, this is a limitation
+
     out     = get_measurement_value(measurements, meas_mask, 'OUTurine_h', 'mean')
     if out is not None:
         out = min(out, 400.0) * 24.0
@@ -246,30 +246,6 @@ def forward_fill_patient(col_data, col_mask, max_lookback=None):
     return filled
 
 
-# Pre-computing forward-filled SOFA scores for smoother offline RL reward modeling
-#
-# Dataset sampling:
-#   1 frame = 5 minutes
-#
-# SOFA calculation window:
-#   3 hours = 36 frames
-#
-# Maximum forward-fill:
-#   e.g. 10 hours = 120 frames
-#
-# The process is:
-#
-#   raw observations
-#        ↓
-#   forward-fill each variable (max 10h)
-#        ↓
-#   rolling 3h min/max/mean
-#        ↓
-#   SOFA component scores
-#        ↓
-#   precomputed SOFA
-
-
 SOFA_WINDOW_FRAMES = 36  # 3 hours at 5-minute resolution
 
 
@@ -316,9 +292,6 @@ def rolling_stat(arr, window, mode):
                 result[i] = total / n_valid
 
     elif mode in ('min', 'max'):
-        # Simple implementation first.
-        # If this becomes a performance bottleneck, this can be replaced
-        # with a deque-based rolling min/max implementation.
 
         for i in range(n):
             start = max(0, i - window + 1)
@@ -346,6 +319,7 @@ def compute_sofa_precomputed(
     max_lookback=120,
     sofa_window_frames=SOFA_WINDOW_FRAMES
 ):
+    #I tested this idea, but it did not yield better performance than regualar SOFA
     """Precompute a temporally smoothed SOFA score for every frame.
 
     The dataset is sampled every 5 minutes.
@@ -407,10 +381,6 @@ def compute_sofa_precomputed(
         'cns',
     ]
 
-    # -1 means "this row was not processed".
-    #
-    # This is preferable to initializing with zero because zero is a valid
-    # SOFA score and could otherwise hide bugs in the patient windows.
     out = {
         c: np.full(n_rows, -1, dtype=np.int8)
         for c in names
@@ -433,9 +403,8 @@ def compute_sofa_precomputed(
         start = int(start)
         end = int(end)
 
-        # --------------------------------------------------------------
         # Forward-filled input variables
-        # --------------------------------------------------------------
+
 
         def ff(global_dict, name):
             """Get a forward-filled, unscaled SOFA input."""
@@ -667,9 +636,7 @@ def compute_sofa_precomputed(
                 else None
             )
 
-            # ----------------------------------------------------------
             # SOFA component scores
-            # ----------------------------------------------------------
 
             scores = {
                 'respiratory': respiratory(
@@ -711,13 +678,8 @@ def compute_sofa_precomputed(
 
             row = start + i
 
-            # ----------------------------------------------------------
             # Store scores
-            #
-            # Same convention as compute_sofa():
-            # missing component -> 0 in the score,
-            # but n_imputed records that it was missing.
-            # ----------------------------------------------------------
+
 
             for component, score in scores.items():
 
