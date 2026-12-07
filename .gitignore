@@ -28,3 +28,9 @@ results/**/cem_eval_*.json
 results/**/*.npz
 *.log
 train_iql_*_log.txt
+**/world_model_actions_*.csv
+**/world_model_rollout_eval_*.csv
+results/iql_action_distributions.csv
+results/chained_rollout_eval_ensemble.csv
+results/random_baseline_eval.csv
+results/sofa_precomputed_*.npz
